@@ -3,7 +3,7 @@
   "version": "1.0.58",
   "type": "commonjs",
   "private": true,
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "description": "X (Twitter) のダークテーマをDarkBlue(Dim)テーマに変換するブラウザ拡張機能 (Chrome / Firefox)",
   "scripts": {
     "deps": "bun scripts/Install-Dependencies.mjs",

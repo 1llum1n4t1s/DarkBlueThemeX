@@ -2,7 +2,7 @@
 
 この文書はエージェント向けの作業規約・必須コマンド・検証手順を定める。設計の正本は [DESIGN.md](DESIGN.md)、利用者向け案内は [README.md](README.md) とする。
 
-Bun は `package.json` の `packageManager` (`bun@1.4.4`) を正本とする。`bunfig.toml` の `minimumReleaseAge = 86400` は従来の24時間の公開待機を維持し、例外は `minimumReleaseAgeExcludes`、依存の実行許可は `package.json` の `trustedDependencies` に置く。CI は `scripts/Initialize-BunBuild.ps1 -VersionFile package.json` で同じ実行環境を準備する。
+Bun は `package.json` の `packageManager` (`bun@1.4.5`) を正本とする。`bunfig.toml` の `minimumReleaseAge = 86400` は従来の24時間の公開待機を維持し、例外は `minimumReleaseAgeExcludes`、依存の実行許可は `package.json` の `trustedDependencies` に置く。CI は `scripts/Initialize-BunBuild.ps1 -VersionFile package.json` で同じ実行環境を準備する。
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ Cross-browser Manifest V3 拡張機能 (Chrome / Edge / Brave / Firefox 142+) �
 
 ## Build & Package
 
-初回導入は Bun 1.4.4 でリポジトリルートから次を実行する。バージョンは `package.json` に固定し、CI も同じ値を参照する。生成アイコンは Git 管理外なので、ソースをブラウザへ読み込む前にも必要となる。
+初回導入は Bun 1.4.5 でリポジトリルートから次を実行する。バージョンは `package.json` に固定し、CI も同じ値を参照する。生成アイコンは Git 管理外なので、ソースをブラウザへ読み込む前にも必要となる。
 
 ```bash
 bun run deps
