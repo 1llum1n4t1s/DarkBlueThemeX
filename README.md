@@ -20,7 +20,7 @@ X（旧Twitter）のダークテーマ(黒/Lights Out)を、かつて存在し�
 ### Firefox Add-ons (AMO) から
 Firefox 142 以降に対応しています。[帰ってきたDarkBlueテーマ(X) - Firefox Add-ons](https://addons.mozilla.org/ja/firefox/addon/darkblue-theme-x/) からインストールできます。
 
-ソースから導入する場合は [開発用の準備・読み込み手順](AGENTS.md#build--package) を参照してください。
+ソースから導入する場合は [開発用の準備・読み込み手順](docs/agents/build-and-package.md) を参照してください。
 
 ## 使い方
 
