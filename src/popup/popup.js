@@ -95,7 +95,9 @@ async function initializeSupport() {
   _supportPopup = document.createElement('kagayoi-contact-popup');
   _supportPopup.setAttribute('hide-trigger', '');
   _supportPopup.setAttribute('product-id', SUPPORT_PRODUCT_ID);
-  _supportPopup.setAttribute('product-name', manifest.name);
+  // manifest.name は "__MSG_appName__" のまま返るため、選択中の言語の表示名を使う。
+  const productName = t('appName', '');
+  if (productName) _supportPopup.setAttribute('product-name', productName);
   _supportPopup.setAttribute('app-version', manifest.version);
   document.querySelector('.support-footer')?.append(_supportPopup);
 

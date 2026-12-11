@@ -259,7 +259,11 @@
    * 無限ループによる OOM・初期ロード未完を遮断する（最終防衛線）。
    */
   function evaluateAndApply() {
-    if (_loopBroken) return;
+    if (_loopBroken) {
+      // OFF 方向は再適用へ戻らず発振しないため、停止後も利用者の OFF だけは反映する。
+      if (!isEnabled) deactivateTheme();
+      return;
+    }
     const before = document.documentElement.classList.contains(GUARD_CLASS);
     _evaluateAndApplyImpl();
     const after = document.documentElement.classList.contains(GUARD_CLASS);

@@ -253,6 +253,23 @@ function createHarness({ lastState = null, initialTheme = null } = {}) {
 }
 
 {
+  // 発振ブレーカ作動後も、利用者の OFF だけは解除として反映する。
+  const harness = createHarness({ initialTheme: 'dark' });
+  harness.resolveStorage(true);
+  for (let i = 0; i < 25; i++) {
+    harness.xSetColorScheme('light');
+    harness.xSetColorScheme('dark');
+  }
+  assert.equal(harness.hasGuard, true, 'ブレーカ作動時点で適用中であること');
+  harness.xSetColorScheme('light');
+  assert.equal(harness.hasGuard, true, 'ブレーカ作動後は自動の解除・適用を止めること');
+  harness.setEnabled(false);
+  assert.equal(harness.hasGuard, false, 'ブレーカ作動後も OFF で解除すること');
+  assert.equal(harness.theme, 'dark', 'ブレーカ作動後の OFF で変換した dim を dark へ戻すこと');
+  assert.equal(harness.intercept, 'off', 'ブレーカ作動後の OFF で intercept を止めること');
+}
+
+{
   const harness = createHarness({ initialTheme: 'dark' });
   harness.setEnabled(false);
   harness.resolveStorage(true);
