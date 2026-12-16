@@ -12,7 +12,7 @@
     "message": "回歸的DarkBlue主題"
   },
   "popupSubtitle": {
-    "message": "把 X 的深色主題變為 DarkBlue"
+    "message": "把 X 的「黑暗」主題變為 DarkBlue"
   },
   "popupToggleLabel": {
     "message": "DarkBlue主題"
@@ -36,7 +36,7 @@
     "message": "無法載入設定"
   },
   "statusSettingsSaveFailed": {
-    "message": "無法儲存設定"
+    "message": "無法儲存設定。請再切換一次"
   },
   "statusOpenXPage": {
     "message": "請開啟 X 的頁面"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "正在使用 X 官方的 Dim 主題"
   },
-  "statusBlackDisabled": {
-    "message": "偵測到黑色主題（已停用）"
+  "statusDisabled": {
+    "message": "DarkBlue 主題已停用"
   },
   "statusBlackApplying": {
-    "message": "正在套用 DarkBlue 主題…"
+    "message": "正在切換為 DarkBlue…"
   },
   "statusNotDark": {
-    "message": "目前不是深色主題"
+    "message": "X 的背景不是「黑暗」"
   },
-  "paletteTitle": {
-    "message": "調色盤"
+  "statusNotDarkHelp": {
+    "message": "在 X 的顯示設定中將背景設為「黑暗」，就會變為 DarkBlue。"
   },
-  "paletteMainBackground": {
-    "message": "主背景"
+  "statusReloadNeeded": {
+    "message": "重新整理此頁面後即可生效"
   },
-  "paletteCardBackground": {
-    "message": "卡片背景"
+  "statusReloading": {
+    "message": "正在重新整理…"
   },
-  "paletteBorder": {
-    "message": "邊框"
+  "actionReload": {
+    "message": "重新整理"
   },
-  "paletteAccent": {
-    "message": "強調色"
+  "actionRetry": {
+    "message": "重試"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "開啟 X 的顯示設定"
+  },
+  "compareBlack": {
+    "message": "黑暗"
+  },
+  "debugTitle": {
+    "message": "診斷資訊"
+  },
+  "debugCopy": {
+    "message": "複製"
+  },
+  "debugCopied": {
+    "message": "已複製"
+  },
+  "debugCopyFailed": {
+    "message": "無法複製"
   },
   "supportLoadFailed": {
     "message": "無法載入聯絡功能。"
   },
-  "supportPermissionChecking": {
-    "message": "正在確認聯絡支援所需的權限…"
+  "supportPermissionIntro": {
+    "message": "傳送詢問需要允許連線到 Kagayoi Support。按下按鈕後，瀏覽器會顯示權限要求。"
+  },
+  "supportPermissionAllow": {
+    "message": "允許並開啟表單"
   },
   "supportPermissionDenied": {
-    "message": "要開啟聯絡表單，請允許所顯示的權限。"
+    "message": "未獲得許可。請再按一次按鈕並允許。"
   },
   "supportPermissionFailed": {
     "message": "無法確認權限。請再試一次。"

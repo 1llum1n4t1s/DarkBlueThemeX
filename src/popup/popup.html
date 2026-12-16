@@ -8,58 +8,69 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="popup">
+  <main class="popup">
     <header class="header">
-      <div class="header-lang">
-        <select id="uiLanguage" data-i18n-attr="aria-label:languageSelectLabel;title:languageSelectTitle"></select>
-      </div>
       <div class="header-title">
-        <span class="header-icon">🌙</span>
+        <svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         <h1 data-i18n="popupTitle">DarkBlue Theme Returns</h1>
       </div>
-      <p class="subtitle" data-i18n="popupSubtitle">Turn X's dark theme into DarkBlue</p>
+      <p class="subtitle" data-i18n="popupSubtitle">Turns X's "Lights out" theme into DarkBlue</p>
     </header>
 
-    <section class="card toggle-section">
-      <span class="toggle-label" id="toggleLabel" data-i18n="toggleChecking">Checking</span>
-      <label class="toggle">
-        <input type="checkbox" id="toggleSwitch" data-i18n-attr="aria-label:popupToggleLabel" aria-label="DarkBlue theme" disabled>
+    <label class="card toggle-row">
+      <span class="toggle-name" id="toggleName" data-i18n="popupToggleLabel">DarkBlue theme</span>
+      <span class="toggle-state" id="toggleLabel" data-i18n="toggleChecking">Checking</span>
+      <span class="toggle">
+        <input type="checkbox" role="switch" id="toggleSwitch" aria-labelledby="toggleName" disabled>
         <span class="toggle-track">
           <span class="toggle-thumb"></span>
         </span>
-      </label>
-    </section>
+      </span>
+    </label>
 
     <section class="card status-section">
       <div class="status-indicator">
-        <span class="status-dot" id="statusDot"></span>
-        <span class="status-message" id="statusMessage" data-i18n="statusChecking">Checking status…</span>
+        <span class="status-icon busy" id="statusDot" aria-hidden="true">
+          <svg data-kind="active" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-5"/></svg>
+          <svg data-kind="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9.2v4.3M10 6.4v.1"/></svg>
+          <svg data-kind="inactive" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M6.8 10h6.4"/></svg>
+          <svg data-kind="busy" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 1-8 8"/></svg>
+          <svg data-kind="attention" viewBox="0 0 20 20"><path d="M10 2.8 18 16.8H2Z"/><path d="M10 8v4M10 14.3v.1"/></svg>
+          <svg data-kind="error" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="m7.2 7.2 5.6 5.6M12.8 7.2l-5.6 5.6"/></svg>
+        </span>
+        <div class="status-text" role="status">
+          <p class="status-message" id="statusMessage" data-i18n="statusChecking">Checking status…</p>
+          <p class="status-help" id="statusHelp" hidden></p>
+        </div>
       </div>
-      <div class="debug-line" id="debugLine" hidden></div>
+      <button class="button status-action" id="statusAction" type="button" hidden></button>
+      <details class="debug" id="debugDetails" hidden>
+        <summary data-i18n="debugTitle">Diagnostic info</summary>
+        <div class="debug-body">
+          <code class="debug-line" id="debugLine"></code>
+          <button class="button debug-copy" id="debugCopy" type="button" data-i18n="debugCopy">Copy</button>
+        </div>
+      </details>
     </section>
 
-    <section class="card palette-section">
-      <p class="palette-title" data-i18n="paletteTitle">Color palette</p>
-      <div class="palette-swatches">
-        <div class="swatch swatch-primary" data-i18n-attr="title:paletteMainBackground" title="Main background"></div>
-        <div class="swatch swatch-card" data-i18n-attr="title:paletteCardBackground" title="Card background"></div>
-        <div class="swatch swatch-border" data-i18n-attr="title:paletteBorder" title="Border"></div>
-        <div class="swatch swatch-accent" data-i18n-attr="title:paletteAccent" title="Accent"></div>
-      </div>
-    </section>
+    <div class="compare">
+      <span class="compare-tile compare-black" data-i18n="compareBlack">Lights out</span>
+      <svg class="compare-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>
+      <span class="compare-tile compare-darkblue">DarkBlue</span>
+    </div>
 
     <div class="support-footer">
-      <button class="support-contact" id="supportButton" type="button" aria-haspopup="dialog" data-i18n="kagayoiSupportContact" disabled>Contact support</button>
+      <button class="button support-contact" id="supportButton" type="button" data-i18n="kagayoiSupportContact" disabled>Contact support</button>
       <kagayoi-support-footer product-id="darkblue-theme-x" hide-contact></kagayoi-support-footer>
-      <p class="support-permission-status" id="supportPermissionStatus" role="status" hidden></p>
+      <p class="support-status" id="supportStatus" role="status" hidden></p>
     </div>
 
     <footer class="footer">
       <span class="version" id="versionLabel"></span>
+      <select id="uiLanguage" data-i18n-attr="aria-label:languageSelectLabel;title:languageSelectTitle"></select>
     </footer>
-  </div>
+  </main>
 
   <script src="popup.js"></script>
-  <script type="module" src="../shared/kagayoi-support-popup.js"></script>
 </body>
 </html>

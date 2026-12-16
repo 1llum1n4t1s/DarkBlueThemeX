@@ -12,7 +12,7 @@
     "message": "Le retour du thème DarkBlue"
   },
   "popupSubtitle": {
-    "message": "Le thème sombre de X en DarkBlue"
+    "message": "Transforme le thème « Noir » de X en DarkBlue"
   },
   "popupToggleLabel": {
     "message": "Thème DarkBlue"
@@ -36,7 +36,7 @@
     "message": "Impossible de charger les paramètres"
   },
   "statusSettingsSaveFailed": {
-    "message": "Impossible d’enregistrer les paramètres"
+    "message": "Impossible d’enregistrer les paramètres. Réessayez de basculer"
   },
   "statusOpenXPage": {
     "message": "Ouvrez une page de X"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "Le thème Dim officiel de X est utilisé"
   },
-  "statusBlackDisabled": {
-    "message": "Thème noir détecté (désactivé)"
+  "statusDisabled": {
+    "message": "Le thème DarkBlue est désactivé"
   },
   "statusBlackApplying": {
-    "message": "Application du thème DarkBlue…"
+    "message": "Passage à DarkBlue…"
   },
   "statusNotDark": {
-    "message": "Ce n’est pas un thème sombre"
+    "message": "L’arrière-plan de X n’est pas « Noir »"
   },
-  "paletteTitle": {
-    "message": "Palette de couleurs"
+  "statusNotDarkHelp": {
+    "message": "Dans les paramètres d’affichage de X, choisissez l’arrière-plan « Noir » : il passera en DarkBlue."
   },
-  "paletteMainBackground": {
-    "message": "Arrière-plan principal"
+  "statusReloadNeeded": {
+    "message": "Rechargez cette page pour appliquer le thème"
   },
-  "paletteCardBackground": {
-    "message": "Arrière-plan des cartes"
+  "statusReloading": {
+    "message": "Rechargement…"
   },
-  "paletteBorder": {
-    "message": "Bordure"
+  "actionReload": {
+    "message": "Recharger"
   },
-  "paletteAccent": {
-    "message": "Accent"
+  "actionRetry": {
+    "message": "Réessayer"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "Ouvrir les paramètres d’affichage de X"
+  },
+  "compareBlack": {
+    "message": "Noir"
+  },
+  "debugTitle": {
+    "message": "Informations de diagnostic"
+  },
+  "debugCopy": {
+    "message": "Copier"
+  },
+  "debugCopied": {
+    "message": "Copié"
+  },
+  "debugCopyFailed": {
+    "message": "Copie impossible"
   },
   "supportLoadFailed": {
     "message": "Impossible de charger la fonction de contact."
   },
-  "supportPermissionChecking": {
-    "message": "Vérification des autorisations nécessaires pour contacter le support…"
+  "supportPermissionIntro": {
+    "message": "L’envoi d’une demande nécessite l’autorisation de se connecter à Kagayoi Support. Cliquez sur le bouton et votre navigateur vous demandera de l’accorder."
+  },
+  "supportPermissionAllow": {
+    "message": "Autoriser et ouvrir le formulaire"
   },
   "supportPermissionDenied": {
-    "message": "Pour ouvrir le formulaire de contact, veuillez accorder l’autorisation demandée."
+    "message": "Autorisation non accordée. Cliquez à nouveau sur le bouton et acceptez-la."
   },
   "supportPermissionFailed": {
     "message": "Impossible de vérifier l’autorisation. Veuillez réessayer."

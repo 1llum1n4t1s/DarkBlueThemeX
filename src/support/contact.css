@@ -1,0 +1,112 @@
+/* ========================================
+   帰ってきたDarkBlueテーマ - お問い合わせページ
+   色は src/popup/popup.css の --db-* と同じ値にそろえる
+   ======================================== */
+
+:root {
+  color-scheme: dark;
+  --db-bg-primary: #15202B;
+  --db-bg-card: #192734;
+  --db-bg-hover: #22303C;
+  --db-border: #38444D;
+  --db-text-main: #E7E9EA;
+  --db-text-sub: #8B98A5;
+  --db-accent: #1D9BF0;
+  --db-danger: #FF8A80;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 選択言語向けの書体を system-ui より前に置く（理由は popup.css を参照） */
+:lang(zh-CN) { --db-cjk-font: "Microsoft YaHei UI", "PingFang SC"; }
+:lang(zh-TW) { --db-cjk-font: "Microsoft JhengHei UI", "PingFang TC"; }
+:lang(ko) { --db-cjk-font: "Malgun Gothic", "Apple SD Gothic Neo"; }
+
+body {
+  font-family: var(--db-cjk-font, system-ui), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--db-bg-primary);
+  color: var(--db-text-main);
+}
+
+.page {
+  width: min(720px, 100% - 32px);
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.permission {
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--db-bg-card);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.permission-button {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 20px;
+  border: 1px solid #1570B8;
+  border-radius: 10px;
+  background-color: #1570B8;
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.permission-button:hover {
+  background-color: #11609E;
+}
+
+.permission-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.permission-button:focus-visible {
+  outline: 2px solid var(--db-accent);
+  outline-offset: 2px;
+}
+
+.permission-status:not(:empty) {
+  margin-top: 12px;
+  color: var(--db-danger);
+}
+
+.load-error {
+  color: var(--db-danger);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+kagayoi-contact-form {
+  --kgs-color-scheme: dark;
+  --ks-accent: var(--db-accent);
+  --ks-surface: var(--db-bg-card);
+  --ks-surface-soft: var(--db-bg-hover);
+  /* 入力欄の枠は背景との明度差を 3:1 以上にする。パネルの外枠は従来の色のまま */
+  --ks-border: #71808E;
+  --ks-panel-border: var(--db-border);
+  --ks-text: var(--db-text-main);
+  --ks-muted: #9AA6B2;
+  /* 次の4つは @kagayoi/support-extension の 1.0.14 より後の版で有効になる（それまでは部品の既定色） */
+  --ks-submit-surface: #1570B8;
+  --ks-focus-ring: var(--db-accent);
+  --ks-status-error: var(--db-danger);
+  --ks-status-success: #4CD6A0;
+}

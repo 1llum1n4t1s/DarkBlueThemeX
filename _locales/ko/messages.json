@@ -12,7 +12,7 @@
     "message": "돌아온 DarkBlue 테마"
   },
   "popupSubtitle": {
-    "message": "X의 다크 테마를 DarkBlue로"
+    "message": "X의 ‘완전히 어둡게’ 테마를 DarkBlue로 바꿉니다"
   },
   "popupToggleLabel": {
     "message": "DarkBlue 테마"
@@ -36,49 +36,70 @@
     "message": "설정을 불러오지 못했습니다"
   },
   "statusSettingsSaveFailed": {
-    "message": "설정을 저장하지 못했습니다"
+    "message": "설정을 저장하지 못했습니다. 다시 전환해 주세요"
   },
   "statusOpenXPage": {
     "message": "X 페이지를 열어 주세요"
   },
   "statusActive": {
-    "message": "DarkBlue 테마 적용 중"
+    "message": "DarkBlue 테마를 적용했습니다"
   },
   "statusOfficialDim": {
     "message": "X 공식 Dim 테마를 사용 중입니다"
   },
-  "statusBlackDisabled": {
-    "message": "검정 테마 감지됨(사용 안 함)"
+  "statusDisabled": {
+    "message": "DarkBlue 테마를 사용하지 않습니다"
   },
   "statusBlackApplying": {
-    "message": "DarkBlue 테마를 적용하는 중…"
+    "message": "DarkBlue로 전환하는 중…"
   },
   "statusNotDark": {
-    "message": "다크 테마가 아닙니다"
+    "message": "X의 배경이 ‘완전히 어둡게’가 아닙니다"
   },
-  "paletteTitle": {
-    "message": "색상 팔레트"
+  "statusNotDarkHelp": {
+    "message": "X의 표시 설정에서 배경을 ‘완전히 어둡게’로 바꾸면 DarkBlue로 바뀝니다."
   },
-  "paletteMainBackground": {
-    "message": "기본 배경"
+  "statusReloadNeeded": {
+    "message": "이 페이지를 새로고침하면 적용됩니다"
   },
-  "paletteCardBackground": {
-    "message": "카드 배경"
+  "statusReloading": {
+    "message": "새로고침하는 중…"
   },
-  "paletteBorder": {
-    "message": "테두리"
+  "actionReload": {
+    "message": "새로고침"
   },
-  "paletteAccent": {
-    "message": "강조색"
+  "actionRetry": {
+    "message": "다시 시도"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "X의 표시 설정 열기"
+  },
+  "compareBlack": {
+    "message": "완전히 어둡게"
+  },
+  "debugTitle": {
+    "message": "진단 정보"
+  },
+  "debugCopy": {
+    "message": "복사"
+  },
+  "debugCopied": {
+    "message": "복사했습니다"
+  },
+  "debugCopyFailed": {
+    "message": "복사하지 못했습니다"
   },
   "supportLoadFailed": {
     "message": "문의 기능을 불러오지 못했습니다."
   },
-  "supportPermissionChecking": {
-    "message": "문의에 필요한 권한을 확인하는 중입니다…"
+  "supportPermissionIntro": {
+    "message": "문의를 보내려면 Kagayoi Support에 연결하는 권한이 필요합니다. 버튼을 누르면 브라우저의 권한 요청이 표시됩니다."
+  },
+  "supportPermissionAllow": {
+    "message": "허용하고 양식 열기"
   },
   "supportPermissionDenied": {
-    "message": "문의 양식을 열려면 표시된 권한을 허용해 주세요."
+    "message": "권한이 허용되지 않았습니다. 버튼을 다시 눌러 허용해 주세요."
   },
   "supportPermissionFailed": {
     "message": "권한을 확인하지 못했습니다. 다시 시도해 주세요."

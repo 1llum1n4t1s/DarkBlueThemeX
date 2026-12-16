@@ -12,7 +12,7 @@
     "message": "DarkBlue-Design ist zurück"
   },
   "popupSubtitle": {
-    "message": "Das dunkle Design von X in DarkBlue"
+    "message": "Macht aus dem X-Design „Licht aus“ DarkBlue"
   },
   "popupToggleLabel": {
     "message": "DarkBlue-Design"
@@ -36,7 +36,7 @@
     "message": "Einstellungen konnten nicht geladen werden"
   },
   "statusSettingsSaveFailed": {
-    "message": "Einstellungen konnten nicht gespeichert werden"
+    "message": "Einstellungen konnten nicht gespeichert werden. Bitte erneut umschalten"
   },
   "statusOpenXPage": {
     "message": "Öffnen Sie eine X-Seite"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "Das offizielle Dim-Design von X ist aktiv"
   },
-  "statusBlackDisabled": {
-    "message": "Schwarzes Design erkannt (deaktiviert)"
+  "statusDisabled": {
+    "message": "Das DarkBlue-Design ist deaktiviert"
   },
   "statusBlackApplying": {
-    "message": "DarkBlue-Design wird angewendet…"
+    "message": "Wechsel zu DarkBlue…"
   },
   "statusNotDark": {
-    "message": "Kein dunkles Design"
+    "message": "Der Hintergrund von X ist nicht „Licht aus“"
   },
-  "paletteTitle": {
-    "message": "Farbpalette"
+  "statusNotDarkHelp": {
+    "message": "Wählen Sie in den Anzeigeeinstellungen von X den Hintergrund „Licht aus“, dann wird er zu DarkBlue."
   },
-  "paletteMainBackground": {
-    "message": "Haupthintergrund"
+  "statusReloadNeeded": {
+    "message": "Laden Sie diese Seite neu, um das Design anzuwenden"
   },
-  "paletteCardBackground": {
-    "message": "Kartenhintergrund"
+  "statusReloading": {
+    "message": "Wird neu geladen…"
   },
-  "paletteBorder": {
-    "message": "Rahmen"
+  "actionReload": {
+    "message": "Neu laden"
   },
-  "paletteAccent": {
-    "message": "Akzent"
+  "actionRetry": {
+    "message": "Erneut versuchen"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "Anzeigeeinstellungen von X öffnen"
+  },
+  "compareBlack": {
+    "message": "Licht aus"
+  },
+  "debugTitle": {
+    "message": "Diagnoseinformationen"
+  },
+  "debugCopy": {
+    "message": "Kopieren"
+  },
+  "debugCopied": {
+    "message": "Kopiert"
+  },
+  "debugCopyFailed": {
+    "message": "Kopieren fehlgeschlagen"
   },
   "supportLoadFailed": {
     "message": "Die Kontaktfunktion konnte nicht geladen werden."
   },
-  "supportPermissionChecking": {
-    "message": "Die für die Kontaktaufnahme nötigen Berechtigungen werden geprüft…"
+  "supportPermissionIntro": {
+    "message": "Zum Senden einer Anfrage ist die Berechtigung für die Verbindung mit Kagayoi Support erforderlich. Klicken Sie auf die Schaltfläche, dann fragt Ihr Browser danach."
+  },
+  "supportPermissionAllow": {
+    "message": "Erlauben und Formular öffnen"
   },
   "supportPermissionDenied": {
-    "message": "Um das Kontaktformular zu öffnen, erteilen Sie bitte die angezeigte Berechtigung."
+    "message": "Berechtigung nicht erteilt. Klicken Sie erneut auf die Schaltfläche und erlauben Sie sie."
   },
   "supportPermissionFailed": {
     "message": "Die Berechtigung konnte nicht geprüft werden. Bitte versuchen Sie es erneut."

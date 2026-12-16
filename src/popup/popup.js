@@ -11,28 +11,43 @@ const t = (key, fallback) => Localizer.t(key, undefined, fallback);
 // CI: scripts/check-shared-literals.js が値の一致を機械検証する (行番号併記は行ズレで腐るため廃止)。
 const STORAGE_KEY = 'darkblue_enabled'; // content.js の同名定数と一致
 const MSG_GET_STATE = 'darkblue:getState'; // content.js の同名定数と一致
-const SUPPORT_ORIGIN = 'https://support.kagayoi.com/*';
-const SUPPORT_PRODUCT_ID = 'darkblue-theme-x';
+const SUPPORT_PAGE = 'src/support/contact.html';
+const X_DISPLAY_SETTINGS_URL = 'https://x.com/settings/display';
+
+// タブの状態が落ち着くまで問い合わせ直す間隔と回数
+const POLL_INTERVAL_MS = 250;
+const POLL_LIMIT_NO_RESPONSE = 4; // 約1秒。拡張の導入・更新前から開いているタブは応答しない
+const POLL_LIMIT_APPLYING = 12;   // 約3秒
+const POLL_LIMIT_RELOADING = 60;  // 約15秒。再読み込みの完了待ち
 
 // DOM要素キャッシュ
 let _toggleSwitch = null;
 let _toggleLabel = null;
 let _statusDot = null;
 let _statusMsg = null;
+let _statusHelp = null;
+let _statusAction = null;
+let _debugDetails = null;
 let _debugLine = null;
+let _debugCopy = null;
 let _supportButton = null;
-let _supportPermissionStatus = null;
-let _supportPopup = null;
-let _supportRequestPending = false;
+let _supportStatus = null;
+
+let _statusActionHandler = null;
+let _queryToken = 0; // 後から始めた照会・保存だけが表示を更新できるようにする
 
 function cacheElements() {
   _toggleSwitch = document.getElementById('toggleSwitch');
   _toggleLabel = document.getElementById('toggleLabel');
   _statusDot = document.getElementById('statusDot');
   _statusMsg = document.getElementById('statusMessage');
+  _statusHelp = document.getElementById('statusHelp');
+  _statusAction = document.getElementById('statusAction');
+  _debugDetails = document.getElementById('debugDetails');
   _debugLine = document.getElementById('debugLine');
+  _debugCopy = document.getElementById('debugCopy');
   _supportButton = document.getElementById('supportButton');
-  _supportPermissionStatus = document.getElementById('supportPermissionStatus');
+  _supportStatus = document.getElementById('supportStatus');
 
   // manifest.json からバージョンを動的に取得（ハードコード防止）
   const ver = document.getElementById('versionLabel');
@@ -51,16 +66,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   cacheElements();
   loadSupportFooter();
-  initializeSupport().catch(() => {
-    setSupportPermissionStatus(t('supportLoadFailed', 'Could not load the contact feature.'));
-  });
+  _statusAction.addEventListener('click', () => _statusActionHandler?.());
+  _debugCopy.addEventListener('click', onDebugCopy);
+  _supportButton.addEventListener('click', onSupportClick);
+  _supportButton.disabled = false;
 
   let result;
   try {
     result = await chrome.storage.sync.get({ [STORAGE_KEY]: true });
   } catch {
     _toggleLabel.textContent = t('toggleUnknown', 'Unknown');
-    setStatus('inactive', t('statusSettingsLoadFailed', 'Could not load settings'));
+    setStatus('error', t('statusSettingsLoadFailed', 'Could not load settings'), {
+      action: { label: t('actionRetry', 'Retry'), run: () => location.reload() },
+    });
     return;
   }
   applyToggleUI(result[STORAGE_KEY]);
@@ -87,66 +105,18 @@ async function loadSupportFooter() {
   }
 }
 
-/** 共通フォームを、manifest の製品情報を付けて初期化する */
-async function initializeSupport() {
-  await customElements.whenDefined('kagayoi-contact-popup');
-
-  const manifest = chrome.runtime.getManifest();
-  _supportPopup = document.createElement('kagayoi-contact-popup');
-  _supportPopup.setAttribute('hide-trigger', '');
-  _supportPopup.setAttribute('product-id', SUPPORT_PRODUCT_ID);
-  // manifest.name は "__MSG_appName__" のまま返るため、選択中の言語の表示名を使う。
-  const productName = t('appName', '');
-  if (productName) _supportPopup.setAttribute('product-name', productName);
-  _supportPopup.setAttribute('app-version', manifest.version);
-  document.querySelector('.support-footer')?.append(_supportPopup);
-
-  _supportButton.addEventListener('click', onSupportClick);
-  _supportButton.disabled = false;
-}
-
-/** Chrome の任意ホスト権限、または Firefox の任意データ収集権限を要求する */
-async function requestSupportPermission() {
-  const manifest = chrome.runtime.getManifest();
-  const optionalData = manifest.browser_specific_settings?.gecko?.data_collection_permissions?.optional;
-  const api = typeof browser !== 'undefined' ? browser : chrome;
-  const request = {};
-
-  if (Array.isArray(optionalData) && optionalData.length > 0) {
-    request.data_collection = optionalData;
-  }
-  if (manifest.optional_host_permissions?.includes(SUPPORT_ORIGIN)) {
-    request.origins = [SUPPORT_ORIGIN];
-  }
-  return Object.keys(request).length === 0 || api.permissions.request(request);
-}
-
+/**
+ * 問い合わせページを通常のタブで開く。権限の要求もそのページで行う。
+ * ポップアップは外側を押すと閉じて入力が消え、Firefox では許可画面の操作でも閉じて続きの処理が失われるため、
+ * どちらもポップアップの中に置かない。
+ */
 async function onSupportClick() {
-  if (_supportRequestPending || !_supportPopup) return;
-
-  _supportRequestPending = true;
-  _supportButton.disabled = true;
-  setSupportPermissionStatus(t('supportPermissionChecking', 'Checking the permissions needed to contact support…'));
-
   try {
-    if (!await requestSupportPermission()) {
-      setSupportPermissionStatus(t('supportPermissionDenied', 'To open the contact form, please allow the permission that is shown.'));
-      return;
-    }
-    setSupportPermissionStatus(null);
-    _supportPopup.open();
+    await chrome.tabs.create({ url: chrome.runtime.getURL(SUPPORT_PAGE) });
   } catch {
-    setSupportPermissionStatus(t('supportPermissionFailed', 'Could not check the permission. Please try again.'));
-  } finally {
-    _supportRequestPending = false;
-    _supportButton.disabled = false;
+    _supportStatus.textContent = t('supportLoadFailed', 'Could not load the contact feature.');
+    _supportStatus.hidden = false;
   }
-}
-
-function setSupportPermissionStatus(message) {
-  if (!_supportPermissionStatus) return;
-  _supportPermissionStatus.textContent = message || '';
-  _supportPermissionStatus.hidden = !message;
 }
 
 /* --------------------------------------------------
@@ -159,6 +129,7 @@ function applyToggleUI(enabled) {
 
 async function onToggleChange() {
   const enabled = _toggleSwitch.checked;
+  const token = ++_queryToken; // 切り替え前に始めた照会の結果で、これ以降の表示を上書きさせない
   // storage.sync.set → content.js の storage.onChanged が全タブで反応する。
   // sendMessage('darkblue:toggle') は二重発火の原因になるため廃止済み。
   try {
@@ -166,12 +137,12 @@ async function onToggleChange() {
   } catch {
     // storage 障害 (quota 超過・コンテキスト失効等) → UI を実状態に戻し、失敗を伝える
     applyToggleUI(!enabled);
-    setStatus('inactive', t('statusSettingsSaveFailed', 'Could not save settings'));
+    setStatus('error', t('statusSettingsSaveFailed', 'Could not save settings. Try switching again'));
     return;
   }
   applyToggleUI(enabled);
-  // 状態取得は少し遅延させ、content.js の再評価が完了してから問い合わせる
-  setTimeout(() => { queryTabState().catch(() => {}); }, 50);
+  // 状態取得は少し遅延させ、content.js の再評価が完了してから問い合わせる（その間に切り替え直されたら取りやめる）
+  setTimeout(() => { if (token === _queryToken) queryTabState().catch(() => {}); }, 50);
 }
 
 /* --------------------------------------------------
@@ -188,65 +159,125 @@ function isXTab(tab) {
   }
 }
 
-async function queryTabState() {
-  const tab = await getActiveTab();
-  if (!tab || !isXTab(tab)) {
-    setStatus('inactive', t('statusOpenXPage', 'Open an X page'));
-    setDebug(null);
-    return;
-  }
-
+/** content script の状態を取得する。応答が無ければ null */
+async function requestTabState(tabId) {
   try {
-    const response = await chrome.tabs.sendMessage(tab.id, { type: MSG_GET_STATE });
-    if (!response) {
+    return await chrome.tabs.sendMessage(tabId, { type: MSG_GET_STATE }) || null;
+  } catch {
+    return null;
+  }
+}
+
+function isApplying(state) {
+  return Boolean(state.isBlackTheme && state.enabled && !state.isDarkBlueApplied && !state.isOfficialDim);
+}
+
+/**
+ * 現在のタブの状態を表示する。応答なし・適用中の間は間隔を空けて問い合わせ直し、
+ * 期限を過ぎても落ち着かなければ再読み込みを案内する。
+ */
+async function queryTabState({ reloading = false } = {}) {
+  const token = ++_queryToken;
+
+  for (let attempt = 1; ; attempt += 1) {
+    const tab = await getActiveTab();
+    if (token !== _queryToken) return;
+    if (!tab || !isXTab(tab)) {
       setStatus('inactive', t('statusOpenXPage', 'Open an X page'));
       setDebug(null);
       return;
     }
-    handleStateResponse(response);
+
+    const state = await requestTabState(tab.id);
+    if (token !== _queryToken) return;
+    if (state) handleStateResponse(state);
+    if (state && !isApplying(state)) return;
+
+    const limit = reloading ? POLL_LIMIT_RELOADING : state ? POLL_LIMIT_APPLYING : POLL_LIMIT_NO_RESPONSE;
+    if (attempt >= limit) {
+      showReloadGuide(tab.id);
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+    if (token !== _queryToken) return;
+  }
+}
+
+function showReloadGuide(tabId) {
+  setStatus('attention', t('statusReloadNeeded', 'Reload this page to apply the theme'), {
+    action: { label: t('actionReload', 'Reload'), run: () => reloadTab(tabId) },
+  });
+}
+
+async function reloadTab(tabId) {
+  _queryToken += 1;
+  setStatus('busy', t('statusReloading', 'Reloading…'));
+  try {
+    await chrome.tabs.reload(tabId);
+    await queryTabState({ reloading: true });
   } catch {
-    setStatus('inactive', t('statusOpenXPage', 'Open an X page'));
-    setDebug(null);
+    showReloadGuide(tabId);
   }
 }
 
 function handleStateResponse(response) {
-  const { isBlackTheme, isDarkBlueApplied, isOfficialDim, enabled, theme, hasGuard } = response;
+  const { isDarkBlueApplied, isOfficialDim, enabled, theme, hasGuard } = response;
 
   if (isDarkBlueApplied) {
     setStatus('active', t('statusActive', 'DarkBlue theme applied'));
   } else if (isOfficialDim) {
     setStatus('info', t('statusOfficialDim', "Using X's official Dim theme"));
-  } else if (isBlackTheme && !enabled) {
-    setStatus('info', t('statusBlackDisabled', 'Black theme detected (disabled)'));
-  } else if (isBlackTheme && enabled) {
-    setStatus('info', t('statusBlackApplying', 'Applying DarkBlue theme…'));
+  } else if (!enabled) {
+    setStatus('inactive', t('statusDisabled', 'DarkBlue theme is disabled'));
+  } else if (isApplying(response)) {
+    setStatus('busy', t('statusBlackApplying', 'Switching to DarkBlue…'));
   } else {
-    setStatus('info', t('statusNotDark', 'Not a dark theme'));
+    setStatus('attention', t('statusNotDark', "X's background is not set to \"Lights out\""), {
+      help: t('statusNotDarkHelp', 'In X\'s display settings, set the background to "Lights out" and it will turn into DarkBlue.'),
+      action: {
+        label: t('actionOpenDisplaySettings', "Open X's display settings"),
+        run: () => { chrome.tabs.create({ url: X_DISPLAY_SETTINGS_URL }).catch(() => {}); },
+      },
+    });
   }
 
-  // 診断用: ユーザーがバグ報告しやすいよう data-theme と GUARD_CLASS 有無を表示
-  setDebug(`data-theme: ${theme ?? '(none)'} / guard: ${hasGuard ? 'on' : 'off'}`);
+  // 診断用: 問い合わせに写してもらえるよう、版・data-theme・GUARD_CLASS の有無を折りたたみに表示する
+  setDebug(`v${chrome.runtime.getManifest().version} / data-theme: ${theme ?? '(none)'} / guard: ${hasGuard ? 'on' : 'off'}`);
 }
 
 /* --------------------------------------------------
    ヘルパー
    -------------------------------------------------- */
-function setStatus(type, message) {
-  _statusDot.classList.remove('active', 'info', 'inactive');
+
+/**
+ * 状態表示を更新する。type は active（適用中）/ info（案内）/ inactive（対象外・無効）/
+ * busy（処理中）/ attention（利用者の操作が必要）/ error（失敗）。
+ */
+function setStatus(type, message, { help = '', action = null } = {}) {
+  _statusDot.classList.remove('active', 'info', 'inactive', 'busy', 'attention', 'error');
   _statusDot.classList.add(type);
-  _statusMsg.textContent = message;
+  // 照会を繰り返す間に同じ文言を入れ直すと、読み上げが重なる
+  if (_statusMsg.textContent !== message) _statusMsg.textContent = message;
+  _statusHelp.textContent = help;
+  _statusHelp.hidden = !help;
+  _statusActionHandler = action?.run ?? null;
+  _statusAction.textContent = action?.label ?? '';
+  _statusAction.hidden = !action;
 }
 
 function setDebug(text) {
-  if (!_debugLine) return;
-  if (text) {
-    _debugLine.textContent = text;
-    _debugLine.hidden = false;
-  } else {
-    _debugLine.textContent = '';
-    _debugLine.hidden = true;
+  _debugLine.textContent = text || '';
+  _debugDetails.hidden = !text;
+}
+
+async function onDebugCopy() {
+  try {
+    await navigator.clipboard.writeText(_debugLine.textContent);
+    _debugCopy.textContent = t('debugCopied', 'Copied');
+  } catch {
+    _debugCopy.textContent = t('debugCopyFailed', 'Could not copy');
   }
+  setTimeout(() => { _debugCopy.textContent = t('debugCopy', 'Copy'); }, 2000);
 }
 
 async function getActiveTab() {

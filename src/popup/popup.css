@@ -12,6 +12,8 @@
   --db-text-sub: #8B98A5;
   --db-accent: #1D9BF0;
   --db-success: #00BA7C;
+  --db-warning: #FFD400;
+  --db-danger: #FF8A80;
 }
 
 * {
@@ -40,35 +42,14 @@ body {
   gap: 12px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* ---- Header ---- */
 
 .header {
   text-align: center;
-  padding-bottom: 4px;
-}
-
-/* 言語セレクト（ヘッダー右寄せ。タイトルと重ならないよう独立した行に置く） */
-.header-lang {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 6px;
-}
-
-#uiLanguage {
-  max-width: 150px;
-  font: inherit;
-  font-size: 11px;
-  color: var(--db-text-sub);
-  background-color: var(--db-bg-card);
-  border: 1px solid var(--db-border);
-  border-radius: 6px;
-  padding: 2px 4px;
-  cursor: pointer;
-}
-
-#uiLanguage:focus-visible {
-  outline: 2px solid var(--db-accent);
-  outline-offset: 2px;
 }
 
 .header-title {
@@ -79,8 +60,13 @@ body {
 }
 
 .header-icon {
-  font-size: 22px;
-  line-height: 1;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--db-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .header-title h1 {
@@ -92,35 +78,84 @@ body {
 .subtitle {
   margin-top: 4px;
   font-size: 12px;
+  line-height: 1.45;
   color: var(--db-text-sub);
 }
 
-/* ---- Card sections ---- */
+/* ---- 共通 ---- */
 
 .card {
   background-color: var(--db-bg-card);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 12px 16px;
+}
+
+.button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--db-border);
+  border-radius: 10px;
+  background: var(--db-bg-card);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--db-bg-hover);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.button:focus-visible,
+.debug summary:focus-visible,
+#uiLanguage:focus-visible {
+  outline: 2px solid var(--db-accent);
+  outline-offset: 2px;
 }
 
 /* ---- Toggle ---- */
 
-.toggle-section {
+/* 行全体が label なので、どこを押しても切り替わる */
+.toggle-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  cursor: pointer;
 }
 
-.toggle-label {
-  font-size: 14px;
-  font-weight: 600;
-  /* [A13] colorは body から継承 */
+.toggle-row:hover {
+  background-color: var(--db-bg-hover);
+}
+
+.toggle-row:has(input:disabled) {
+  background-color: var(--db-bg-card);
+  cursor: default;
+}
+
+.toggle-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.toggle-state {
+  font-size: 13px;
+  color: var(--db-text-sub);
 }
 
 .toggle {
   position: relative;
-  display: inline-block;
-  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .toggle input {
@@ -134,25 +169,27 @@ body {
   display: block;
   width: 48px;
   height: 28px;
+  border: 1px solid var(--db-text-sub);
   border-radius: 14px;
   background-color: var(--db-border);
-  transition: background-color 0.25s ease;
+  transition: background-color 0.2s ease-out;
   position: relative;
 }
 
 .toggle-thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 2px;
+  left: 2px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
   background-color: #FFFFFF;
-  transition: transform 0.25s ease;
+  transition: transform 0.2s ease-out;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .toggle input:checked + .toggle-track {
+  border-color: var(--db-accent);
   background-color: var(--db-accent);
 }
 
@@ -160,166 +197,266 @@ body {
   transform: translateX(20px);
 }
 
+.toggle input:disabled + .toggle-track {
+  opacity: 0.5;
+}
+
 .toggle input:focus-visible + .toggle-track {
   outline: 2px solid var(--db-accent);
   outline-offset: 3px;
 }
 
-/* ---- Status ---- */
+/* ハイコントラストでは背景色が消えるため、枠とつまみをシステム色で描き分ける */
+@media (forced-colors: active) {
+  .toggle-track {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background-color: ButtonFace;
+  }
 
-.status-section {
-  padding: 12px 16px;
+  .toggle-thumb {
+    background-color: ButtonText;
+    box-shadow: none;
+  }
+
+  .toggle input:checked + .toggle-track {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .toggle input:checked + .toggle-track .toggle-thumb {
+    background-color: HighlightText;
+  }
+
+  .toggle input:disabled + .toggle-track {
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  .toggle input:disabled + .toggle-track .toggle-thumb {
+    background-color: GrayText;
+  }
+
+  .toggle input:focus-visible + .toggle-track {
+    outline-color: Highlight;
+  }
 }
+
+/* ---- Status ---- */
 
 .status-indicator {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+/* 状態ごとに色と形の両方を変える（色だけに頼らない） */
+.status-icon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  background-color: var(--db-text-sub);
-  transition: background-color 0.25s ease;
+  color: var(--db-text-sub);
 }
 
-.status-dot.active {
-  background-color: var(--db-success);
+.status-icon svg {
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.status-dot.info {
-  background-color: var(--db-accent);
+.status-icon.active { color: var(--db-success); }
+.status-icon.info,
+.status-icon.busy { color: var(--db-accent); }
+.status-icon.attention { color: var(--db-warning); }
+.status-icon.error { color: var(--db-danger); }
+
+.status-icon.active [data-kind="active"],
+.status-icon.info [data-kind="info"],
+.status-icon.inactive [data-kind="inactive"],
+.status-icon.busy [data-kind="busy"],
+.status-icon.attention [data-kind="attention"],
+.status-icon.error [data-kind="error"] {
+  display: block;
 }
 
-/* [A13] .status-dot.inactive を削除 — デフォルトの background-color と同一 */
+.status-icon.busy svg {
+  animation: status-spin 0.9s linear infinite;
+}
+
+@keyframes status-spin {
+  to { transform: rotate(360deg); }
+}
+
+.status-text {
+  flex: 1;
+  min-width: 0;
+}
 
 .status-message {
   font-size: 13px;
+  line-height: 20px;
+}
+
+.status-help {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--db-text-sub);
 }
 
-/* 診断行（バグ報告用に data-theme / GUARD_CLASS 状態を表示） */
-.debug-line {
+.status-action {
+  width: 100%;
+  margin-top: 10px;
+  border-color: var(--db-text-sub);
+}
+
+/* 診断情報（問い合わせ時に写してもらう data-theme / GUARD_CLASS の状態） */
+.debug {
   margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-  font-size: 10px;
-  font-family: Consolas, Menlo, monospace;
+  font-size: 12px;
   color: var(--db-text-sub);
-  opacity: 0.75;
-  word-break: break-all;
 }
 
-/* ---- Color palette ---- */
-
-.palette-section {
-  padding: 12px 16px;
+.debug summary {
+  width: fit-content;
+  padding: 2px 0;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
-.palette-title {
-  font-size: 11px;
-  color: var(--db-text-sub);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.palette-swatches {
+.debug-body {
   display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.debug-line {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  font-family: Consolas, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.debug-copy {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* ---- 変換前後の見本 ---- */
+
+.compare {
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.swatch {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.15s ease;
-}
-
-.swatch:hover {
-  transform: scale(1.1);
-}
-
-/* スウォッチ色を CSS 変数から取得（HTML ハードコード排除） */
-.swatch-primary { background-color: var(--db-bg-primary); }
-.swatch-card    { background-color: var(--db-bg-card); }
-.swatch-border  { background-color: var(--db-border); }
-.swatch-accent  { background-color: var(--db-accent); }
-
-/* ---- Footer ---- */
-
-.footer {
+.compare-tile {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
+  border: 1px solid;
+  border-radius: 10px;
+  color: var(--db-text-main);
+  font-size: 12px;
+  line-height: 1.4;
   text-align: center;
-  padding-top: 2px;
+  forced-color-adjust: none;
 }
 
-.version {
-  font-size: 11px;
-  color: var(--db-text-sub);
-  opacity: 0.7;
+/* X の「ブラック」の背景と枠線の色 */
+.compare-black {
+  border-color: #2F3336;
+  background-color: #000000;
+}
+
+.compare-darkblue {
+  border-color: var(--db-border);
+  background-color: var(--db-bg-primary);
+}
+
+.compare-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--db-text-sub);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---- Support footer ---- */
 
 .support-footer {
-  position: relative;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  font-size: 13px;
 }
 
-/* 権限同意をボタン操作へ結び付けるため、フォーム部品の公開 open() API を使う。 */
-.support-contact {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.72rem 0.85rem;
-  border: 1px solid var(--db-border);
-  border-radius: 12px;
-  background: var(--db-bg-card);
-  color: inherit;
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
+/* 評価リンクを出せない環境では、問い合わせボタンを全幅にする */
+.support-footer:has(> kagayoi-support-footer[hidden]) .support-contact {
+  grid-column: 1 / -1;
 }
 
-.support-contact:hover {
-  background: var(--db-bg-hover);
-}
-
-.support-contact:focus-visible {
-  outline: 2px solid var(--db-accent);
-  outline-offset: 2px;
-}
-
-.support-contact:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.support-permission-status {
+.support-status {
+  grid-column: 1 / -1;
   color: var(--db-text-sub);
-  font-size: 11px;
-  line-height: 1.45;
-}
-
-.support-footer > kagayoi-contact-popup {
-  position: absolute;
-  --kgs-color-scheme: dark;
-  --ks-accent: var(--db-accent);
-  --ks-surface: var(--db-bg-card);
-  --ks-surface-soft: var(--db-bg-hover);
-  --ks-border: var(--db-border);
-  --ks-text: var(--db-text-main);
-  --ks-muted: var(--db-text-sub);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 kagayoi-support-footer {
   --kgs-color-scheme: dark;
-  --kgs-radius: 12px;
+  --kgs-radius: 10px;
   --kgs-surface: var(--db-bg-card);
+  --kgs-surface-hover: var(--db-bg-hover);
   --kgs-border: var(--db-border);
   --kgs-accent: var(--db-accent);
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.version {
+  font-size: 12px;
+  color: var(--db-text-sub);
+}
+
+#uiLanguage {
+  max-width: 170px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+  background-color: var(--db-bg-card);
+  color: var(--db-text-sub);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-track,
+  .toggle-thumb {
+    transition: none;
+  }
+
+  .status-icon.busy svg {
+    animation-duration: 3s;
+  }
 }

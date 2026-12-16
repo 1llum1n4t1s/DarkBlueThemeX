@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="kagayoiSupportContact">Contact support</title>
+  <link rel="icon" href="../../icons/icon48.png">
+  <script src="../shared/ui-localizer.js"></script>
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <main class="page">
+    <h1 data-i18n="kagayoiSupportContact">Contact support</h1>
+    <section class="permission" id="permissionGate" hidden>
+      <p data-i18n="supportPermissionIntro">To send an inquiry, allow the connection to Kagayoi Support.</p>
+      <button class="permission-button" id="permissionButton" type="button" data-i18n="supportPermissionAllow">Allow and open the form</button>
+      <p class="permission-status" id="permissionStatus" role="status"></p>
+    </section>
+    <div id="formHost" hidden></div>
+    <p class="load-error" id="loadError" role="alert"></p>
+  </main>
+
+  <script src="contact.js"></script>
+</body>
+</html>

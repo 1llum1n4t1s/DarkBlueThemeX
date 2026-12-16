@@ -7,7 +7,7 @@
 | `scripts/generate-icons.js` | アイコン (16/48/128px) 生成 (Bun + sharp) |
 | `scripts/check-version.js` | `package.json` / `manifest.json` / `manifest.firefox.json` の version 一致を検証 (CI) |
 | `scripts/check-shared-literals.js` | 実行コンテキストを跨ぐ共有リテラルの一致を検証 (CI)。content↔popup: `STORAGE_KEY` / `MSG_GET_STATE`、content↔intercept: `LOCATION_CHANGE_EVENT` / `THEME_*_EVENT` |
-| `scripts/check-support-permissions.js` | 任意ホスト権限・Firefox 任意データ収集権限と popup の分岐・操作制御を検証 (`bun --bun run check`) |
+| `scripts/check-support-permissions.js` | 任意ホスト権限・Firefox 任意データ収集権限の要求（問い合わせページ）と popup の分岐・操作制御を検証 (`bun --bun run check`) |
 | `scripts/check-theme-state.js` | VM で storage 未解決・競合、BFCache、light／normal 遷移と dark 復帰、Dim の復元契約を検証 (`bun --bun run check`) |
 | `.github/workflows/publish.yml` | 版タグ push で CWS へアップロード + AMO へ提出（CWS 申請は `cws-submit.yml`） |
 | `zip.ps1` / `zip.sh` | Chrome/Firefox パッケージ生成 |

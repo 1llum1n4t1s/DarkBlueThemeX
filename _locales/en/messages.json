@@ -12,7 +12,7 @@
     "message": "DarkBlue Theme Returns"
   },
   "popupSubtitle": {
-    "message": "Turn X's dark theme into DarkBlue"
+    "message": "Turns X's \"Lights out\" theme into DarkBlue"
   },
   "popupToggleLabel": {
     "message": "DarkBlue theme"
@@ -36,7 +36,7 @@
     "message": "Could not load settings"
   },
   "statusSettingsSaveFailed": {
-    "message": "Could not save settings"
+    "message": "Could not save settings. Try switching again"
   },
   "statusOpenXPage": {
     "message": "Open an X page"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "Using X's official Dim theme"
   },
-  "statusBlackDisabled": {
-    "message": "Black theme detected (disabled)"
+  "statusDisabled": {
+    "message": "DarkBlue theme is disabled"
   },
   "statusBlackApplying": {
-    "message": "Applying DarkBlue theme…"
+    "message": "Switching to DarkBlue…"
   },
   "statusNotDark": {
-    "message": "Not a dark theme"
+    "message": "X's background is not set to \"Lights out\""
   },
-  "paletteTitle": {
-    "message": "Color palette"
+  "statusNotDarkHelp": {
+    "message": "In X's display settings, set the background to \"Lights out\" and it will turn into DarkBlue."
   },
-  "paletteMainBackground": {
-    "message": "Main background"
+  "statusReloadNeeded": {
+    "message": "Reload this page to apply the theme"
   },
-  "paletteCardBackground": {
-    "message": "Card background"
+  "statusReloading": {
+    "message": "Reloading…"
   },
-  "paletteBorder": {
-    "message": "Border"
+  "actionReload": {
+    "message": "Reload"
   },
-  "paletteAccent": {
-    "message": "Accent"
+  "actionRetry": {
+    "message": "Retry"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "Open X's display settings"
+  },
+  "compareBlack": {
+    "message": "Lights out"
+  },
+  "debugTitle": {
+    "message": "Diagnostic info"
+  },
+  "debugCopy": {
+    "message": "Copy"
+  },
+  "debugCopied": {
+    "message": "Copied"
+  },
+  "debugCopyFailed": {
+    "message": "Could not copy"
   },
   "supportLoadFailed": {
     "message": "Could not load the contact feature."
   },
-  "supportPermissionChecking": {
-    "message": "Checking the permissions needed to contact support…"
+  "supportPermissionIntro": {
+    "message": "Sending an inquiry requires permission to connect to Kagayoi Support. Press the button and your browser will ask you to allow it."
+  },
+  "supportPermissionAllow": {
+    "message": "Allow and open the form"
   },
   "supportPermissionDenied": {
-    "message": "To open the contact form, please allow the permission that is shown."
+    "message": "Permission was not granted. Press the button again and allow it."
   },
   "supportPermissionFailed": {
     "message": "Could not check the permission. Please try again."

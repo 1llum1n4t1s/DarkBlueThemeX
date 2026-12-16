@@ -12,7 +12,7 @@
     "message": "回归的DarkBlue主题"
   },
   "popupSubtitle": {
-    "message": "把 X 的深色主题变为 DarkBlue"
+    "message": "把 X 的“暗黑”主题变为 DarkBlue"
   },
   "popupToggleLabel": {
     "message": "DarkBlue主题"
@@ -36,7 +36,7 @@
     "message": "无法加载设置"
   },
   "statusSettingsSaveFailed": {
-    "message": "无法保存设置"
+    "message": "无法保存设置。请再切换一次"
   },
   "statusOpenXPage": {
     "message": "请打开 X 的页面"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "正在使用 X 官方的 Dim 主题"
   },
-  "statusBlackDisabled": {
-    "message": "检测到黑色主题（已停用）"
+  "statusDisabled": {
+    "message": "DarkBlue 主题已停用"
   },
   "statusBlackApplying": {
-    "message": "正在应用 DarkBlue 主题…"
+    "message": "正在切换到 DarkBlue…"
   },
   "statusNotDark": {
-    "message": "当前不是深色主题"
+    "message": "X 的背景不是“暗黑”"
   },
-  "paletteTitle": {
-    "message": "调色板"
+  "statusNotDarkHelp": {
+    "message": "在 X 的显示设置中把背景设为“暗黑”，就会变为 DarkBlue。"
   },
-  "paletteMainBackground": {
-    "message": "主背景"
+  "statusReloadNeeded": {
+    "message": "刷新此页面后即可生效"
   },
-  "paletteCardBackground": {
-    "message": "卡片背景"
+  "statusReloading": {
+    "message": "正在刷新…"
   },
-  "paletteBorder": {
-    "message": "边框"
+  "actionReload": {
+    "message": "刷新"
   },
-  "paletteAccent": {
-    "message": "强调色"
+  "actionRetry": {
+    "message": "重试"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "打开 X 的显示设置"
+  },
+  "compareBlack": {
+    "message": "暗黑"
+  },
+  "debugTitle": {
+    "message": "诊断信息"
+  },
+  "debugCopy": {
+    "message": "复制"
+  },
+  "debugCopied": {
+    "message": "已复制"
+  },
+  "debugCopyFailed": {
+    "message": "无法复制"
   },
   "supportLoadFailed": {
     "message": "无法加载联系功能。"
   },
-  "supportPermissionChecking": {
-    "message": "正在确认联系支持所需的权限…"
+  "supportPermissionIntro": {
+    "message": "发送咨询需要允许连接到 Kagayoi Support。点击按钮后，浏览器会显示权限请求。"
+  },
+  "supportPermissionAllow": {
+    "message": "允许并打开表单"
   },
   "supportPermissionDenied": {
-    "message": "要打开联系表单，请允许所显示的权限。"
+    "message": "未获得许可。请再次点击按钮并允许。"
   },
   "supportPermissionFailed": {
     "message": "无法确认权限。请重试。"

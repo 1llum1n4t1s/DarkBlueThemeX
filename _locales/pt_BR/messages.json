@@ -12,7 +12,7 @@
     "message": "O retorno do tema DarkBlue"
   },
   "popupSubtitle": {
-    "message": "O tema escuro do X em DarkBlue"
+    "message": "Transforma o tema “Superescuro” do X em DarkBlue"
   },
   "popupToggleLabel": {
     "message": "Tema DarkBlue"
@@ -36,7 +36,7 @@
     "message": "Não foi possível carregar as configurações"
   },
   "statusSettingsSaveFailed": {
-    "message": "Não foi possível salvar as configurações"
+    "message": "Não foi possível salvar as configurações. Tente alternar de novo"
   },
   "statusOpenXPage": {
     "message": "Abra uma página do X"
@@ -47,38 +47,59 @@
   "statusOfficialDim": {
     "message": "Usando o tema Dim oficial do X"
   },
-  "statusBlackDisabled": {
-    "message": "Tema preto detectado (desativado)"
+  "statusDisabled": {
+    "message": "O tema DarkBlue está desativado"
   },
   "statusBlackApplying": {
-    "message": "Aplicando o tema DarkBlue…"
+    "message": "Mudando para DarkBlue…"
   },
   "statusNotDark": {
-    "message": "Não é um tema escuro"
+    "message": "O plano de fundo do X não é “Superescuro”"
   },
-  "paletteTitle": {
-    "message": "Paleta de cores"
+  "statusNotDarkHelp": {
+    "message": "Nas configurações de exibição do X, escolha o plano de fundo “Superescuro” e ele mudará para DarkBlue."
   },
-  "paletteMainBackground": {
-    "message": "Fundo principal"
+  "statusReloadNeeded": {
+    "message": "Recarregue esta página para aplicar o tema"
   },
-  "paletteCardBackground": {
-    "message": "Fundo do cartão"
+  "statusReloading": {
+    "message": "Recarregando…"
   },
-  "paletteBorder": {
-    "message": "Borda"
+  "actionReload": {
+    "message": "Recarregar"
   },
-  "paletteAccent": {
-    "message": "Destaque"
+  "actionRetry": {
+    "message": "Tentar novamente"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "Abrir as configurações de exibição do X"
+  },
+  "compareBlack": {
+    "message": "Superescuro"
+  },
+  "debugTitle": {
+    "message": "Informações de diagnóstico"
+  },
+  "debugCopy": {
+    "message": "Copiar"
+  },
+  "debugCopied": {
+    "message": "Copiado"
+  },
+  "debugCopyFailed": {
+    "message": "Não foi possível copiar"
   },
   "supportLoadFailed": {
     "message": "Não foi possível carregar o recurso de contato."
   },
-  "supportPermissionChecking": {
-    "message": "Verificando as permissões necessárias para falar com o suporte…"
+  "supportPermissionIntro": {
+    "message": "Para enviar uma mensagem, é necessário permitir a conexão com o Kagayoi Support. Pressione o botão e o navegador pedirá a permissão."
+  },
+  "supportPermissionAllow": {
+    "message": "Permitir e abrir o formulário"
   },
   "supportPermissionDenied": {
-    "message": "Para abrir o formulário de contato, permita a permissão exibida."
+    "message": "A permissão não foi concedida. Pressione o botão de novo e permita."
   },
   "supportPermissionFailed": {
     "message": "Não foi possível verificar a permissão. Tente novamente."

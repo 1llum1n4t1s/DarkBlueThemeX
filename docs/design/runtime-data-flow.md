@@ -13,16 +13,17 @@ MAIN worldとisolated worldの連携には、共有DOM上の`data-dbtx-intercept
 
 ## 有効状態の変更
 
-1. popupはHTMLの初期状態からトグルを無効にし、設定読込成功後に表示を反映して変更イベントを購読し、操作を許可する。読込失敗時は「未確認」「設定を読み込めませんでした」を表示して操作禁止を維持し、タブ状態の照会へ進まない。問い合わせの初期化は独立して進める。
+1. popupはHTMLの初期状態からトグルを無効にし、設定読込成功後に表示を反映して変更イベントを購読し、操作を許可する。読込失敗時は「未確認」「設定を読み込めませんでした」と、popupを読み込み直す「再試行」ボタンを表示して操作禁止を維持し、タブ状態の照会へ進まない。問い合わせの初期化は独立して進める。
 2. 利用者がトグルを操作すると、popupが`darkblue_enabled`を`chrome.storage.sync`へ書き込む。保存失敗時はトグル表示を操作前へ戻して失敗を表示する。
 3. 各タブの`content.js`が`storage.onChanged`で変更を受け取り、適用または復元を行う。
-4. popupの状態照会は`darkblue:getState`メッセージで現在タブのcontent scriptへ問い合わせる。受信側は`sender.id === chrome.runtime.id`を検証する。
+4. popupの状態照会は`darkblue:getState`メッセージで現在タブのcontent scriptへ問い合わせる。受信側は`sender.id === chrome.runtime.id`を検証する。Xのタブが応答しない（拡張の導入・更新前から開いている）間と適用中の間は間隔を空けて照会し直し、期限を過ぎたら「再読み込み」ボタン（`tabs.reload`）を表示する。後から始めた照会・保存だけが表示を更新する。
+5. 状態表示は適用中・案内・対象外／無効・処理中・要操作・失敗の6種を、色とアイコンの形で区別する。Xの背景が「ブラック」でないときは、Xの表示設定を開くボタンを出す。
 
 トグル伝播をメッセージとstorageの二重経路にせず、`storage.onChanged`を唯一の変更通知経路とする。
 
 ## 問い合わせ
 
-利用者が問い合わせボタンを押したときだけ、popupが`permissions.request()`で`support.kagayoi.com`の任意ホスト権限を要求する。Firefoxでは任意のデータ収集権限も同時に要求し、許可された場合だけ`popup.js`が`kagayoi-contact-popup.open()`を呼ぶ。共通フッターは`hide-contact`で内蔵の問い合わせ導線を隠し、製品側のボタンを入口とする。フォームはメール確認コードの要求・検証後に問い合わせを送信する。製品ID、manifest由来の製品名・バージョンを受け取り、送信ペイロードにはバージョンや言語も含む。この製品では`storage`属性を指定しないため、認証セッションは既定の`sessionStorage`へ保存する。問い合わせ状態はテーマの有効状態と分離する。
+問い合わせボタンを押すと、`popup.js`が`src/support/contact.html`を通常のタブで開く。`contact.js`は`permissions.contains()`で`support.kagayoi.com`の任意ホスト権限を確かめ、Firefoxでは任意のデータ収集権限も同時に確かめる。不足していれば許可ボタンを表示し、押されたときだけ`permissions.request()`で要求して、許可後にフォームを表示する。popupは外側を押すと閉じて入力が消え、Firefoxでは許可画面の操作でも閉じて続きの処理が失われるため、権限要求もフォームもpopup内に置かない。共通フッターは`hide-contact`で内蔵の問い合わせ導線を隠し、製品側のボタンを入口とする。フォームはメール確認コードの要求・検証後に問い合わせを送信する。`contact.js`が`kagayoi-contact-form`へ製品ID、製品名、manifest由来のバージョンを渡し、送信ペイロードにはバージョンや言語も含む。`storage="local"`を指定し、認証セッションは拡張オリジンの`localStorage`へ保存する（有効期限はAPIが返す30日）。開いたまま許可を取り消された場合は、フォームを隠して許可ボタンへ戻す。`firefox-data-consent`も指定し、Firefoxでは送信の直前にもデータ収集の同意を確かめる。問い合わせ状態はテーマの有効状態と分離する。
 
 # 状態の所有権
 
@@ -35,5 +36,5 @@ MAIN worldとisolated worldの連携には、共有DOM上の`data-dbtx-intercept
 | `_dimAppliedByUs`／`_syntheticDim` | content script内メモリ | 拡張が作った`dim`だけを安全に復元するための由来情報 |
 | `data-dbtx-page` | content script | SPA上のページ種別をCSSへ通知 |
 | `chrome.storage.local`の`uiLanguage`／`uiMessages`／`uiMessagesVersion` | `ui-localizer.js`（popupが選択時に書き込み） | 選択した表示言語・その辞書・辞書を作った拡張の版。未設定ならブラウザ言語に追従し、版が変わると辞書を作り直す |
-| Supportセッション | 共通問い合わせコンポーネント | 認証済み問い合わせ送信の継続 |
+| 拡張オリジンの`localStorage.kagayoi-support-session`（Supportセッション） | 共通問い合わせコンポーネント | 認証済み問い合わせ送信の継続。期限切れは次の読み込み時に削除する |
 

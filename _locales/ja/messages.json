@@ -12,7 +12,7 @@
     "message": "帰ってきたDarkBlueテーマ"
   },
   "popupSubtitle": {
-    "message": "X のダークテーマを DarkBlue に"
+    "message": "X の「ブラック」テーマを DarkBlue に変えます"
   },
   "popupToggleLabel": {
     "message": "DarkBlueテーマ"
@@ -36,49 +36,70 @@
     "message": "設定を読み込めませんでした"
   },
   "statusSettingsSaveFailed": {
-    "message": "設定の保存に失敗しました"
+    "message": "設定を保存できませんでした。もう一度切り替えてください"
   },
   "statusOpenXPage": {
     "message": "X のページを開いてください"
   },
   "statusActive": {
-    "message": "DarkBlue テーマ適用中"
+    "message": "DarkBlue を適用しました"
   },
   "statusOfficialDim": {
     "message": "X 公式の Dim テーマを使用中"
   },
-  "statusBlackDisabled": {
-    "message": "黒テーマを検出（無効中）"
+  "statusDisabled": {
+    "message": "DarkBlue テーマは無効です"
   },
   "statusBlackApplying": {
-    "message": "DarkBlue テーマを適用中..."
+    "message": "DarkBlue に切り替えています…"
   },
   "statusNotDark": {
-    "message": "ダークテーマではありません"
+    "message": "X の背景が「ブラック」ではありません"
   },
-  "paletteTitle": {
-    "message": "カラーパレット"
+  "statusNotDarkHelp": {
+    "message": "X の表示設定で背景を「ブラック」にすると、DarkBlue に変わります。"
   },
-  "paletteMainBackground": {
-    "message": "メイン背景"
+  "statusReloadNeeded": {
+    "message": "このページを再読み込みすると反映されます"
   },
-  "paletteCardBackground": {
-    "message": "カード背景"
+  "statusReloading": {
+    "message": "再読み込みしています…"
   },
-  "paletteBorder": {
-    "message": "ボーダー"
+  "actionReload": {
+    "message": "再読み込み"
   },
-  "paletteAccent": {
-    "message": "アクセント"
+  "actionRetry": {
+    "message": "再試行"
+  },
+  "actionOpenDisplaySettings": {
+    "message": "X の表示設定を開く"
+  },
+  "compareBlack": {
+    "message": "ブラック"
+  },
+  "debugTitle": {
+    "message": "診断情報"
+  },
+  "debugCopy": {
+    "message": "コピー"
+  },
+  "debugCopied": {
+    "message": "コピーしました"
+  },
+  "debugCopyFailed": {
+    "message": "コピーできませんでした"
   },
   "supportLoadFailed": {
     "message": "お問い合わせ機能を読み込めませんでした。"
   },
-  "supportPermissionChecking": {
-    "message": "お問い合わせに必要な権限を確認しています…"
+  "supportPermissionIntro": {
+    "message": "お問い合わせの送信には、Kagayoi Support への接続の許可が必要です。ボタンを押すと、ブラウザの許可画面が表示されます。"
+  },
+  "supportPermissionAllow": {
+    "message": "許可してフォームを開く"
   },
   "supportPermissionDenied": {
-    "message": "お問い合わせを開くには、表示された権限を許可してください。"
+    "message": "許可されませんでした。もう一度ボタンを押して許可してください。"
   },
   "supportPermissionFailed": {
     "message": "権限を確認できませんでした。もう一度お試しください。"

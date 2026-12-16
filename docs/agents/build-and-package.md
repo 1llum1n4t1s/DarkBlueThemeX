@@ -21,7 +21,7 @@ bash zip.sh [chrome|firefox|both]             # Unix/macOS（= bun --bun run zip
 
 devDependencies は `sharp`（アイコン）、`puppeteer`（掲載画像撮影）、`web-ext`（拡張検証）、`@kagayoi/support-extension`（問い合わせ共通部品の同期元）に限り、**ランタイム依存はゼロ**。
 
-問い合わせ共通部品は `bun --bun run sync:support` で `src/shared/kagayoi-support-*` へ同期する。依存更新時は `bunfig.toml` の `minimumReleaseAgeExcludes` の旧版例外も整理する。共通仕様の変更は上流パッケージ、固有の見た目は `src/popup/popup.css` の上書きへ置く。
+問い合わせ共通部品は `bun --bun run sync:support` で `src/shared/kagayoi-support-*` へ同期する。依存更新時は `bunfig.toml` の `minimumReleaseAgeExcludes` の旧版例外も整理する。共通仕様の変更は上流パッケージ、固有の見た目は `src/popup/popup.css`（フッター）と `src/support/contact.css`（問い合わせフォーム）の上書きへ置く。
 
 必須検証は `bun --bun run sync:support --check`（同期生成物）と `bun --bun run check`（version 一致・共有リテラル・問い合わせ権限・テーマ復元契約）。version だけなら `bun --bun run check-version`。
 
