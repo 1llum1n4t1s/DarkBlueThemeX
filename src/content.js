@@ -173,7 +173,7 @@
    * セレクタが子孫（[data-theme=dark] *）も対象にしていることを利用し、html は dim のまま
    * body に data-theme="dark" を残すことで、X 内蔵の DarkBlue(Dim) パレットと Tailwind の
    * dark: ユーティリティを両立させる。body 側に降ってくる黒系の CSS 変数は darkblue.css の
-   * セクション 12・13 が DarkBlue 値へ上書きする。
+   * セクション 9・10 が DarkBlue 値へ上書きする。
    */
   function markBodyDarkVariant() {
     const body = document.body;
@@ -357,6 +357,8 @@
       --x-btn-secondary: inherit !important;
       --x-btn-secondary-hover: inherit !important;
       --x-btn-secondary-pressed: inherit !important;
+      --x-fg-secondary: inherit !important;
+      --x-fg-tertiary: inherit !important;
       --x-overlay-normal: inherit !important;
       --x-overlay-strong: inherit !important;
       --x-toast-bg: inherit !important;
@@ -371,7 +373,7 @@
     if (!host.isConnected || !root || _shadowRoots.has(root)) return;
     const style = document.createElement('style');
     style.setAttribute('data-dbtx-shadow-theme', '');
-    // Shadow 側の再宣言だけを外す。色の正本は darkblue.css セクション13のままにする。
+    // Shadow 側の再宣言だけを外す。色の正本は darkblue.css セクション10のままにする。
     style.textContent = SHADOW_THEME_CSS;
     root.appendChild(style);
     const observer = new MutationObserver(() => {

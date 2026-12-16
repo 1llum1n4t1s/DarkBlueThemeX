@@ -9,11 +9,12 @@
  *
  * カラーパレット (popup.css の CSS 変数が Single Source of Truth):
  *   背景メイン:     #15202B  rgb(21, 32, 43)
- *   背景カード:     #192734  rgb(25, 39, 52)
- *   背景ホバー:     #22303C  rgb(34, 48, 60)
+ *   背景カード:     #192734  rgb(25, 39, 52)  カードと、手前に浮く面（メニュー・モーダル）
+ *   背景ホバー:     #22303C  rgb(34, 48, 60)  メニュー・ナビ・タブの項目
  *   ボーダー:       #38444D  rgb(56, 68, 77)
  *   テキストメイン: #E7E9EA
  *   テキストサブ:   #8B98A5
+ *   無効・つまみ:   #536471
  *   アクセント:     #1D9BF0
  */
 
@@ -48,8 +49,12 @@ html[style*="color-scheme:dark" i]:not([data-theme]):not(.darkbluethemex-off) bo
   background-color: #15202B !important;
 }
 
+/* html 自体も塗る。html に黒背景があると body の背景がキャンバスへ伝播せず、
+   body の高さ（1 画面分）より下が黒になるため。上の FOUC セレクタは dim 変換後の html に
+   当たらず、後段の inline style セレクタは子孫だけが対象なので、ここで指定する。 */
 html.darkbluethemex-active {
   color-scheme: dark !important;
+  background-color: #15202B !important;
 }
 
 html.darkbluethemex-active body {
@@ -86,50 +91,49 @@ html.darkbluethemex-active [style*="background-color:rgb(0, 0, 0)"] {
   background-color: #15202B !important;
 }
 
+/* 以下のコンポーネント内部色は、React が CSSOM 経由で書くため「コロン後に空白あり」の形だけになる
+   （上の純黒だけは、SSR の HTML が空白なしで出す場合に備えて両方を持つ）。 */
+
 /* 近黒カード背景 → カード背景 */
-html.darkbluethemex-active [style*="background-color: rgb(22, 24, 28)"],
-html.darkbluethemex-active [style*="background-color:rgb(22, 24, 28)"],
-html.darkbluethemex-active [style*="background-color: rgb(25, 25, 25)"],
-html.darkbluethemex-active [style*="background-color:rgb(25, 25, 25)"],
-html.darkbluethemex-active [style*="background-color: rgb(16, 16, 16)"],
-html.darkbluethemex-active [style*="background-color:rgb(16, 16, 16)"],
-html.darkbluethemex-active [style*="background-color: rgb(15, 15, 15)"],
-html.darkbluethemex-active [style*="background-color:rgb(15, 15, 15)"],
-html.darkbluethemex-active [style*="background-color: rgb(21, 24, 28)"],
-html.darkbluethemex-active [style*="background-color:rgb(21, 24, 28)"] {
+html.darkbluethemex-active [style*="background-color: rgb(22, 24, 28)"] {
   background-color: #192734 !important;
 }
 
-/* ホバー/やや明るい背景 → ホバー背景 */
+/* ホバー/やや明るい背景、画像の読み込み中の下地 → ホバー背景 */
 html.darkbluethemex-active [style*="background-color: rgb(32, 35, 39)"],
-html.darkbluethemex-active [style*="background-color:rgb(32, 35, 39)"],
-html.darkbluethemex-active [style*="background-color: rgb(39, 44, 48)"],
-html.darkbluethemex-active [style*="background-color:rgb(39, 44, 48)"],
-html.darkbluethemex-active [style*="background-color: rgb(26, 29, 33)"],
-html.darkbluethemex-active [style*="background-color:rgb(26, 29, 33)"] {
+html.darkbluethemex-active [style*="background-color: rgb(51, 54, 57)"],
+html.darkbluethemex-active [style*="background-color: rgb(62, 65, 68)"] {
   background-color: #22303C !important;
 }
 
 /* テキストサブカラー */
-html.darkbluethemex-active [style*="color: rgb(113, 118, 123)"],
-html.darkbluethemex-active [style*="color:rgb(113, 118, 123)"] {
+html.darkbluethemex-active [style*="color: rgb(113, 118, 123)"] {
   color: #8B98A5 !important;
 }
 
 /* ボーダーカラー（shorthand は4辺一括、top/bottom は個別に上書き） */
 html.darkbluethemex-active [style*="border-color: rgb(47, 51, 54)"],
-html.darkbluethemex-active [style*="border-color:rgb(47, 51, 54)"] {
+html.darkbluethemex-active [style*="border-color: rgb(51, 54, 57)"] {
   border-color: #38444D !important;
 }
 
-html.darkbluethemex-active [style*="border-bottom-color: rgb(47, 51, 54)"],
-html.darkbluethemex-active [style*="border-bottom-color:rgb(47, 51, 54)"] {
+html.darkbluethemex-active [style*="border-bottom-color: rgb(47, 51, 54)"] {
   border-bottom-color: #38444D !important;
 }
 
-html.darkbluethemex-active [style*="border-top-color: rgb(47, 51, 54)"],
-html.darkbluethemex-active [style*="border-top-color:rgb(47, 51, 54)"] {
+html.darkbluethemex-active [style*="border-top-color: rgb(47, 51, 54)"] {
   border-top-color: #38444D !important;
+}
+
+/* 線として使う背景色 */
+html.darkbluethemex-active [style*="background-color: rgb(47, 51, 54)"] {
+  background-color: #38444D !important;
+}
+
+/* 投稿モーダル等の背後の幕。新しい部品の幕（--x-overlay-normal）と同じ色にそろえる。
+   画像の拡大表示など、濃さの違う幕は対象にしない。 */
+html.darkbluethemex-active [data-testid="mask"][style*="background-color: rgba(0, 0, 0, 0.5)"] {
+  background-color: rgba(10, 16, 22, 0.6) !important;
 }
 
 /* ============================================================
@@ -149,9 +153,15 @@ html.darkbluethemex-active .r-kemksi {
   background-color: #15202B !important;
 }
 
-/* 近黒モーダル背景 rgb(20,20,20) → メイン背景 */
+/* 手前に浮く面（メニュー・ホバーカード・投稿モーダル）rgb(20,20,20) → カード背景。
+   X の黒テーマと同じく、ページの背景より一段明るくして重なりを見せる。 */
 html.darkbluethemex-active .r-cl2sl0 {
-  background-color: #15202B !important;
+  background-color: #192734 !important;
+}
+
+/* 同じ面から出る吹き出しの三角（アカウントメニュー） */
+html.darkbluethemex-active .r-17y4d58 {
+  color: #192734 !important;
 }
 
 /* 近黒カード背景 rgb(22,24,28) → カード背景 */
@@ -159,14 +169,74 @@ html.darkbluethemex-active .r-g2wdr4 {
   background-color: #192734 !important;
 }
 
-/* ボーダー色 rgb(47,51,54) → DarkBlue ボーダー */
-html.darkbluethemex-active .r-gu4em3 {
+/* ボーダー色 rgb(47,51,54) / (51,54,57) / (75,78,82) / (42,45,48) → DarkBlue ボーダー
+   47,51,54 はカラム・カード、51,54,57 は検索欄、75,78,82 はフローティングボタン、
+   42,45,48 は Grok 入力欄の枠、62,65,68 はその他の枠。辺ごとのクラスは該当する辺だけを塗る。 */
+html.darkbluethemex-active .r-1kqtdi0,
+html.darkbluethemex-active .r-1roi411,
+html.darkbluethemex-active .r-j7xza8,
+html.darkbluethemex-active .r-316qow,
+html.darkbluethemex-active .r-7jjzhb {
   border-color: #38444D !important;
+}
+
+html.darkbluethemex-active .r-2sztyj,
+html.darkbluethemex-active .r-12s0y0c {
+  border-top-color: #38444D !important;
+}
+
+html.darkbluethemex-active .r-1igl3o0 {
+  border-bottom-color: #38444D !important;
+}
+
+html.darkbluethemex-active .r-motplv {
+  border-left-color: #38444D !important;
+}
+
+html.darkbluethemex-active .r-1hm43qg {
+  border-right-color: #38444D !important;
+}
+
+/* 区切り線（背景色で描く線）rgb(47,51,54)、引用プレビューの縦線 rgb(42,45,48)、
+   スレッドの縦線 rgb(51,54,57) → DarkBlue ボーダー */
+html.darkbluethemex-active .r-gu4em3,
+html.darkbluethemex-active .r-1fkb3t2,
+html.darkbluethemex-active .r-1bnu78o {
+  background-color: #38444D !important;
 }
 
 /* ホバー背景 rgb(32,35,39) → DarkBlue ホバー */
 html.darkbluethemex-active .r-z32n2g {
   background-color: #22303C !important;
+}
+
+/* 画像の読み込み中の下地 rgb(62,65,68) → DarkBlue ホバー */
+html.darkbluethemex-active .r-1shrkeu {
+  background-color: #22303C !important;
+}
+
+/* 副文字・小さなアイコン rgb(113,118,123) → テキストサブ。
+   黒地では 4.58:1 だが #15202B の上では 3.60:1 に下がるため、明るい側へ寄せる（5.60:1）。 */
+html.darkbluethemex-active .r-1bwzh9t,
+html.darkbluethemex-active .public-DraftEditorPlaceholder-root,
+html.darkbluethemex-active .public-DraftEditorPlaceholder-inner {
+  color: #8B98A5 !important;
+}
+
+/* ラジオボタンの枠 rgb(113,118,123) → テキストサブ */
+html.darkbluethemex-active .r-xzxzvz {
+  border-color: #8B98A5 !important;
+}
+
+/* 入力欄の案内文。X は検索欄に色を指定せずブラウザ既定の灰色になる（3.58:1）。
+   X が色を指定している入力欄を変えないよう、!important は付けない。 */
+html.darkbluethemex-active ::placeholder {
+  color: #8B98A5;
+}
+
+/* 無効なボタンのアイコン rgb(51,54,57) → 無効色 */
+html.darkbluethemex-active .r-1otekoa {
+  color: #536471 !important;
 }
 
 /* 半透明黒ヘッダー rgba(0,0,0,0.65) → 半透明 DarkBlue */
@@ -175,142 +245,54 @@ html.darkbluethemex-active .r-5zmot {
 }
 
 /* r-5zmot のフォールバック (D-002 単一障害点対策):
-   X が r-* ハッシュを変えても、同色をインラインで持つ要素は値ベースの属性セレクタで拾う。
-   class hash 非依存。X がこの色をインライン指定しない場合は no-op (無害)。 */
-html.darkbluethemex-active [style*="background-color: rgba(0, 0, 0, 0.65)"],
-html.darkbluethemex-active [style*="background-color:rgba(0, 0, 0, 0.65)"],
-html.darkbluethemex-active [style*="background-color: rgba(0, 0, 0, .65)"],
-html.darkbluethemex-active [style*="background-color:rgba(0, 0, 0, .65)"] {
+   X が r-* ハッシュを変えても、同色をインラインで持つ要素は値ベースの属性セレクタで拾う。 */
+html.darkbluethemex-active [style*="background-color: rgba(0, 0, 0, 0.65)"] {
   background-color: rgba(21, 32, 43, 0.65) !important;
 }
 
 /* ============================================================
-   3. アバター背景の透明化
-   X は z-index:-1 の background-image でアバターを表示するため、
-   アバターコンテナの背景を塗ると画像が隠れる。
+   3. 「新しいポストを表示」バナー
    ============================================================ */
 
-/* ユニバーサルセレクタ `*` は全要素を候補にするためコスト高だが、
-   アバターは深さが不定のネスト div を持つため完全な代替は難しい。
-   UserAvatar サブツリーはページ内で十数個程度のため実害は限定的。 */
-html.darkbluethemex-active [data-testid*="UserAvatar"],
-html.darkbluethemex-active [data-testid*="UserAvatar"] * {
-  background-color: transparent !important;
-}
-
-/* アバター背景画像の z-index を -1 → 0 に引き上げ */
-html.darkbluethemex-active [data-testid*="UserAvatar"] .r-vvn4in {
-  z-index: 0 !important;
-}
-
-/* ============================================================
-   4. 通知ページ: stacking context 対策
-   通知内のアバターが見えるように背景を transparent にする。
-   ============================================================ */
-
-/* 通知アイテム本体 */
-html.darkbluethemex-active [data-testid="notification"] {
-  background-color: transparent !important;
-}
-
-html.darkbluethemex-active [data-testid="notification"]:hover {
-  background-color: #22303C !important;
-}
-
-/* 通知を含む cellInnerDiv (通知ページスコープに限定して :has() の全ページ評価コストを排除) */
-html.darkbluethemex-active[data-dbtx-page="notifications"] [data-testid="cellInnerDiv"]:has([data-testid="notification"]) {
-  background-color: transparent !important;
-}
-
-/* mentions ページ（/notifications/mentions）対応
-   data-dbtx-page="notifications" が html に設定されている場合、
-   cellInnerDiv と article を transparent にする */
-html.darkbluethemex-active[data-dbtx-page="notifications"] [data-testid="cellInnerDiv"] {
-  background-color: transparent !important;
-}
-
-html.darkbluethemex-active[data-dbtx-page="notifications"] article[role="article"] {
-  background-color: transparent !important;
-}
-
-html.darkbluethemex-active[data-dbtx-page="notifications"] article[role="article"] > div {
-  background-color: transparent !important;
-}
-
-/* mentions 通知のホバー */
-html.darkbluethemex-active[data-dbtx-page="notifications"] [data-testid="cellInnerDiv"]:hover > article {
-  background-color: #22303C !important;
-}
-
-/* 「新しいポストを表示」バナーの背景を透明化
-   バナーが1行目の通知アバターを覆い隠さないようにする */
-html.darkbluethemex-active [data-testid="primaryColumn"] div:has([role="tablist"]) ~ div > div {
+/* バナーが1行目の通知アバターを覆い隠さないよう、背景を透明にする（通知ページだけ） */
+html.darkbluethemex-active[data-dbtx-page="notifications"] [data-testid="primaryColumn"] div:has([role="tablist"]) ~ div > div {
   background-color: transparent !important;
 }
 
 /* ============================================================
-   5. ホバー状態
+   4. ホバー状態
+   読む面の行（投稿・通知・ユーザー・トレンド）は X の白3%の重ねに任せる。X は押せる行だけに
+   付けるため、ここで :hover を指定すると、押せない投稿本体まで光り、入れ子の要素が二重に塗られる。
+   選ぶための小さな項目（メニュー・検索候補・ナビ・タブ）だけを、共通のホバー背景にそろえる。
    ============================================================ */
 
-html.darkbluethemex-active article[role="article"]:hover,
-html.darkbluethemex-active article[role="article"]:hover [role="group"],
-html.darkbluethemex-active [data-testid="UserCell"]:hover,
 html.darkbluethemex-active [role="menuitem"]:hover,
-html.darkbluethemex-active [role="option"]:hover,
-html.darkbluethemex-active [role="tab"]:hover,
-html.darkbluethemex-active nav[role="navigation"] a:hover > div,
-html.darkbluethemex-active [data-testid="typeaheadResult"]:hover {
+html.darkbluethemex-active [role="menu"] .r-g2wdr4,
+html.darkbluethemex-active [role="option"] .r-g2wdr4,
+html.darkbluethemex-active nav .r-1hdo0pc,
+html.darkbluethemex-active [role="tab"].r-1hdo0pc,
+html.darkbluethemex-active [data-testid="SideNav_AccountSwitcher_Button"].r-1hdo0pc {
   background-color: #22303C !important;
 }
 
 /* ============================================================
-   6. スクロールバー
+   5. スクロールバー
+   body は X の inline 指定（黒テーマ色）を上書きし、子孫へ継承させる。ページ右端は html の値を使う。
+   ::-webkit-scrollbar は使わない。scrollbar-color があると色も幅も無視される一方、モーダルを
+   開いたときの X の幅計算だけが変わり、本文が横へずれるため。
    ============================================================ */
 
-html.darkbluethemex-active ::-webkit-scrollbar {
-  width: 10px;
+html.darkbluethemex-active {
+  scrollbar-color: #536471 #15202B !important;
 }
 
-html.darkbluethemex-active ::-webkit-scrollbar-track {
-  background: #15202B;
-}
-
-html.darkbluethemex-active ::-webkit-scrollbar-thumb {
-  background: #38444D;
-  border-radius: 5px;
-}
-
-html.darkbluethemex-active ::-webkit-scrollbar-thumb:hover {
-  background: #8B98A5;
+/* 溝を透明にして、メニューや検索候補など面の色が違う場所でも溝だけ浮かないようにする */
+html.darkbluethemex-active body {
+  scrollbar-color: #536471 transparent !important;
 }
 
 /* ============================================================
-   7. 検索バーのボーダー
-   ============================================================ */
-
-/* サイドバー検索バーの外枠パディング */
-html.darkbluethemex-active [data-testid="sidebarColumn"] div:has(> div > div > div > form) {
-  padding-left: 8px !important;
-  padding-right: 8px !important;
-  box-sizing: border-box !important;
-}
-
-/* 検索バーの角丸 DIV のボーダー色 */
-html.darkbluethemex-active [data-testid="sidebarColumn"] form > div > div,
-html.darkbluethemex-active [data-testid="SearchBox_Search_Input_row"],
-html.darkbluethemex-active form:has([data-testid="SearchBox_Search_Input"]) > div > div {
-  border-color: #38444D !important;
-  border-width: 1px !important;
-  border-style: solid !important;
-}
-
-/* フォーカス時は青ボーダー */
-html.darkbluethemex-active form:has([data-testid="SearchBox_Search_Input"]:focus-within) > div > div {
-  border-color: #1D9BF0 !important;
-}
-
-/* ============================================================
-   8. DM タブのグラデーション
+   6. DM タブのグラデーション
    Tailwind の from-background が黒を参照するため DarkBlue に上書き
    ============================================================ */
 
@@ -323,28 +305,23 @@ html.darkbluethemex-active [data-testid="dm-inbox-tabs-container"] > div:last-ch
 }
 
 /* ============================================================
-   9. メニュー・ダイアログのシャドウ
+   7. 手前に浮く面の影
    ============================================================ */
 
-html.darkbluethemex-active [role="menu"] {
-  box-shadow: 0 0 15px rgba(21, 32, 43, 0.8), 0 0 3px rgba(56, 68, 77, 0.4) !important;
-}
-
-html.darkbluethemex-active [data-testid="typeaheadDropdown"],
+/* 暗い背景では黒い影が見えないため、X の検索候補と同じ明るい影で輪郭を示す */
+html.darkbluethemex-active [role="menu"],
+html.darkbluethemex-active [id^="typeaheadDropdown"],
 html.darkbluethemex-active [data-testid="HoverCard"] {
-  box-shadow: 0 0 15px rgba(21, 32, 43, 0.8) !important;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2), 0 0 3px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 検索候補の一覧もメニューと同じ面にする */
+html.darkbluethemex-active [id^="typeaheadDropdown"] {
+  background-color: #192734 !important;
 }
 
 /* ============================================================
-   10. #layers ポップアップレイヤー
-   ============================================================ */
-
-html.darkbluethemex-active #layers > div > div {
-  background-color: transparent !important;
-}
-
-/* ============================================================
-   11. jf-element dim テーマ near-black 色の DarkBlue 化
+   8. jf-element dim テーマ near-black 色の DarkBlue 化
    X の dim テーマは jf-element ヘッダー等に rgba(24,24,27) を定義している。
    j-cw4uj613 クラスがその色をあてているため DarkBlue に上書き。
    body が dim / dark どちらでも成立するよう、data-theme への依存を持たせない
@@ -356,7 +333,7 @@ html.darkbluethemex-active .jf-element .j-cw4uj613 {
 }
 
 /* ============================================================
-   12. Analytics / JF / ログイン画面 Tailwind CSS カスタムプロパティ上書き
+   9. Analytics / JF / ログイン画面 Tailwind CSS カスタムプロパティ上書き
    data-theme="dim" 変換後、このシステムの :root フォールバック（ライトテーマ値）が
    適用されてしまう問題を修正。ダークブルーパレットをインジェクト。
    FOUC 防止のため data-theme="dark" 時にも同じ値を適用する。
@@ -371,12 +348,12 @@ html[data-theme="dark"]:not(.darkbluethemex-off) body,
 html.darkbluethemex-active,
 html.darkbluethemex-active body {
   /* 背景・ニュートラルスケール: DarkBlue パレット */
-  --color-background:    210 35% 13%;   /* #15202B メイン背景 */
-  --color-gray-0:        210 35% 15%;   /* #192734 カード背景 */
+  --color-background: 210 34.4% 12.5%;   /* #15202B メイン背景 */
+  --color-gray-0: 208.9 35.1% 15.1%;   /* #192734 カード背景 */
   --color-gray-50:       210 35% 14%;
-  --color-gray-100:      208 28% 18%;   /* #22303C ホバー */
+  --color-gray-100: 207.7 27.7% 18.4%;   /* #22303C ホバー */
   --color-gray-200:      208 24% 21%;
-  --color-gray-300:      206 18% 26%;   /* #38444D ボーダー相当 */
+  --color-gray-300: 205.7 15.8% 26.1%;   /* #38444D ボーダー */
   --color-gray-400:      206 15% 30%;
   --color-gray-500:      207 12% 36%;
   --color-gray-600:      207 9% 42%;
@@ -389,7 +366,7 @@ html.darkbluethemex-active body {
   --color-brand:         200 7% 91%;
   --color-nested-border: 207 9% 42%;
   --color-mark:          rgba(56, 68, 77, 0.4);
-  --color-modal-background: 210 35% 15%;   /* #192734 ダイアログ背景（黒テーマは 0 0% 8%） */
+  --color-modal-background: 208.9 35.1% 15.1%;   /* #192734 ダイアログ背景（黒テーマは 0 0% 8%） */
 
   /* ブルースケール: ダークテーマ値 */
   --color-blue-0:    225 94% 12%;
@@ -529,24 +506,24 @@ html.darkbluethemex-active body {
   /* ── shadcn/ui 系変数: ライトフォールバック阻止 ── */
   /* :root[data-theme="dark"] でのみ定義される変数群。
      dim 変換でマッチしなくなり :root (ライト) にフォールバックするのを防止 */
-  --background:              210 35% 13%;   /* #15202B */
+  --background: 210 34.4% 12.5%;   /* #15202B */
   --foreground:              200 7% 91%;    /* #E6E9EA 明るいテキスト */
   --card:                    var(--color-gray-0);
   --card-foreground:         200 7% 91%;
-  --popover:                 210 35% 13%;   /* #15202B */
+  --popover: 208.9 35.1% 15.1%;   /* #192734 手前に浮く面 */
   --popover-foreground:      200 7% 91%;
   --primary:                 var(--color-blue-500);
   --primary-foreground:      240 5.9% 10%;
-  --secondary:               210 7% 18%;
+  --secondary: 207.7 27.7% 18.4%;   /* #22303C */
   --secondary-foreground:    200 7% 91%;
-  --muted:                   210 7% 18%;
-  --muted-foreground:        240 5% 64.9%;
+  --muted: 207.7 27.7% 18.4%;   /* #22303C */
+  --muted-foreground: 210 12.6% 59.6%;   /* #8B98A5 */
   --accent:                  var(--color-blue-200);
   --accent-foreground:       var(--color-blue-700);
   --destructive:             0 62.8% 30.6%;
   --destructive-foreground:  200 7% 91%;
-  --border:                  210 7% 18%;
-  --input:                   210 7% 18%;
+  --border: 205.7 15.8% 26.1%;   /* #38444D */
+  --input: 205.7 15.8% 26.1%;   /* #38444D */
   --ring:                    var(--color-blue-500);
   --chart-1:                 var(--color-blue-500);
   --chart-2:                 var(--color-green-500);
@@ -556,19 +533,23 @@ html.darkbluethemex-active body {
 }
 
 /* ============================================================
-   13. --x-* デザイントークン（X の新デザインシステム）上書き
+   10. --x-* デザイントークン（X の新デザインシステム）上書き
    ログアウト時のランディング／ログインフロー、Grok 等が使う新しいトークン体系。
    [data-theme=dark] で黒（var(--x-black) / --x-neutral-*）が入るため、面の色だけ
-   DarkBlue に差し替える。前景色・ブランド色は X の dark 値をそのまま使う
-   （コントラストは X 側が担保しているので触らない）。
+   DarkBlue に差し替える。主文字・ブランド色は X の dark 値をそのまま使う。副文字と三次文字は
+   無彩色で、黒より明るい面に載せるとコントラストが下がるため、テキストサブの色味へ寄せる。
    --x-black / --x-white といったプリミティブは反転ボタン等で真の黒白が必要なため
    上書きしない。セマンティックトークン側だけを差し替える。
+
+   X は body 以外の子孫にも data-theme="dark" を付ける（x-commerce の Premium 購入
+   モーダルとその親ラッパー）。そこで黒のトークンが再宣言されるため、子孫も対象にする。
    ============================================================ */
 
 html[data-theme="dark"]:not(.darkbluethemex-off),
 html[data-theme="dark"]:not(.darkbluethemex-off) body,
 html.darkbluethemex-active,
-html.darkbluethemex-active body {
+html.darkbluethemex-active body,
+html.darkbluethemex-active [data-theme="dark"] {
   /* 面（背景） */
   --x-bg-primary:   #15202B;
   --x-bg-secondary: #192734;
@@ -576,13 +557,17 @@ html.darkbluethemex-active body {
   --x-bg-modal:     #192734;
   --x-bg-sheets:    #192734;
 
+  /* 副文字・三次文字（#192734 の上で 5.16:1 / 4.5:1 以上） */
+  --x-fg-secondary: #8B98A5;
+  --x-fg-tertiary:  #818E9B;
+
   /* セカンダリ／ゴースト系ボタン */
   --x-btn-secondary:         #22303C;
   --x-btn-secondary-hover:   #2C3A47;
   --x-btn-secondary-pressed: #38444D;
 
   /* オーバーレイ・トースト */
-  --x-overlay-normal: rgba(21, 32, 43, 0.6);
-  --x-overlay-strong: rgba(21, 32, 43, 0.85);
+  --x-overlay-normal: rgba(10, 16, 22, 0.6);
+  --x-overlay-strong: rgba(10, 16, 22, 0.85);
   --x-toast-bg:       rgba(25, 39, 52, 0.92);
 }

@@ -16,11 +16,11 @@ MAIN worldの3つのテーマイベントは、楽観的ONより先に登録さ�
 
 ### 配色の補助処理
 
-`<html data-theme="dim">`でX内蔵パレットを利用し、`<body data-theme="dark">`でTailwindの`dark:`バリアントを維持する。後者がないと黒文字や白ダイアログが残るため、body側に降りる変数もCSSセクション12・13で上書きする。元からdarkのbodyは復元対象にせず、拡張が付けたマーカーだけ元値へ戻す。
+`<html data-theme="dim">`でX内蔵パレットを利用し、`<body data-theme="dark">`でTailwindの`dark:`バリアントを維持する。後者がないと黒文字や白ダイアログが残るため、body側に降りる変数もCSSセクション9・10で上書きする。元からdarkのbodyは復元対象にせず、拡張が付けたマーカーだけ元値へ戻す。
 
 通知ページは`data-dbtx-page="notifications"`でアバター周辺の透明背景を切り替える。HistoryイベントはinterceptのON/OFFによらず通知し、content側でガードとURLを判定する。
 
-通話ページ（`/i/calls`とその配下）は`[data-testid="xcallsRemoteHost"]`のopen ShadowRoot内で独自のテーマ変数を再宣言する。通常のCSSが届かないため、有効状態の確定後かつガード付与中だけ拡張所有のstyleを追加し、`:host`・`[data-xcalls-root]`・`[data-xcalls-portal]`の背景／セカンダリボタン／オーバーレイ変数を親から継承させる。色の正本はCSSセクション13を維持し、白黒のプリミティブ、主ボタン、危険操作色、映像自体は変更しない。
+通話ページ（`/i/calls`とその配下）は`[data-testid="xcallsRemoteHost"]`のopen ShadowRoot内で独自のテーマ変数を再宣言する。通常のCSSが届かないため、有効状態の確定後かつガード付与中だけ拡張所有のstyleを追加し、`:host`・`[data-xcalls-root]`・`[data-xcalls-portal]`の背景／副文字・三次文字／セカンダリボタン／オーバーレイ変数を親から継承させる。色の正本はCSSセクション10を維持し、白黒のプリミティブ、主ボタン、危険操作色、映像自体は変更しない。
 
 チャットページ（`/i/chat`とその配下）では、`xchatEmbedRoute`と`xchatEmbedOverlays`のShadowRootが画面本体とオーバーレイを描画する。`:host`と`[data-xchat-root][data-theme="dark"]`で同じ配色を継承し、Xのチャット内テーマ属性は保持する。
 
