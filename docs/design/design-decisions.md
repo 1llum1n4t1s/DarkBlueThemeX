@@ -22,7 +22,7 @@ content script、MAIN world、extension pageは共有モジュール化せず、
 
 ### 問い合わせ共通部品を配布用コードへ同期
 
-`@kagayoi/support-extension`を開発時の正本として、同期コマンドで問い合わせ用JS／CSSを`src/shared/`へコピーする。拡張機能は同期済みファイルをローカル同梱するため、実行時のnpmモジュール解決やリモートコードに依存せず、Manifest V3の配布境界を維持できる。共通仕様は上流パッケージ、DarkBlueThemeX固有の調整はpopup側のCSSへ分離する。
+`@kagayoi/support-extension`を開発時の正本として、同期コマンドで問い合わせ用JS／CSSを`src/shared/`へコピーする。拡張機能は同期済みファイルをローカル同梱するため、実行時のnpmモジュール解決やリモートコードに依存せず、Manifest V3の配布境界を維持できる。共通仕様は上流パッケージ、DarkBlueThemeX固有の調整は`popup.css`（フッター）と`contact.css`（問い合わせフォーム）へ分離する。
 
 ### 9言語対応と言語切替
 

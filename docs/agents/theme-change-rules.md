@@ -11,5 +11,5 @@
 - FOUC セレクタへの追加は JS 実行前に見えるルート・body 周辺の色を対象とし、コンポーネント内部色は `html.darkbluethemex-active` にスコープする。セクション 9・10 の body 側変数上書きを維持する。
 - 共有リテラル変更時は `scripts/check-shared-literals.js` の対応グループを同時更新し、参照コメントには行番号の代わりに定数名を記す。
 - popup の設定読込を変更するときは、読込中の操作禁止、成功後の操作可能化、失敗時の「未確認」表示と操作禁止を `bun --bun run check-support-permissions` で検証する。状態の設計は [DESIGN.md](../design/runtime-data-flow.md#有効状態の変更) を参照する。
-- Firefox の Gecko ID `{6a3c2b7e-9d4f-4a1c-b8e5-2f7d8c9e1a3b}` を維持する。任意データ収集権限は `manifest.firefox.json` と popup の要求経路を合わせ、許可／拒否を検証する。
+- Firefox の Gecko ID `{6a3c2b7e-9d4f-4a1c-b8e5-2f7d8c9e1a3b}` を維持する。任意データ収集権限は `manifest.firefox.json` と問い合わせページ（`src/support/contact.js`）の要求経路を合わせ、許可／拒否を検証する。
 
