@@ -1,6 +1,6 @@
 # Privacy Policy - DarkBlueThemeX
 
-Last Updated: August 28, 2026
+Last Updated: December 16, 2026
 
 ## Overview
 
@@ -12,7 +12,7 @@ Last Updated: August 28, 2026
 - Used to save the toggle (enabled/disabled) state
 - The only data stored under this permission is a single boolean value (true/false)
 - Uses Chrome's sync storage so the setting is synchronized across devices signed into the same account
-- The extension also keeps display-related flags in `localStorage` and the contact authentication session in `sessionStorage` (see "Data Storage")
+- The extension also keeps display-related flags in `localStorage` and the contact authentication session in the extension's own `localStorage` (see "Data Storage")
 
 ### activeTab
 - Used to check the state of the active tab from the popup
@@ -24,11 +24,11 @@ Last Updated: August 28, 2026
 
 ### Kagayoi Support Host Permission ( https://support.kagayoi.com )
 - Used only to communicate with the API that authenticates and submits the contact form
-- On Chrome, Edge, Brave, and Firefox, this is declared as an optional host permission. The browser asks for it when you press "Contact support"; if you decline, it is not granted and the theme conversion continues to work
+- On Chrome, Edge, Brave, and Firefox, this is declared as an optional host permission. The browser asks for it when you press the permission button on the page opened by "Contact support"; if you decline, it is not granted and the theme conversion continues to work
 
 ### Optional Firefox Data Collection Permissions
-- The email address and optional name are declared as `personallyIdentifyingInfo`; the six-digit verification code and authentication session as `authenticationInfo`; the subject and message as `personalCommunications`; and the product ID, extension version, and locale as `technicalAndInteraction`
-- All are optional. Firefox asks for your consent when you press "Contact support"; declining does not affect theme conversion
+- The email address and optional name are declared as `personallyIdentifyingInfo`; the six-digit verification code and authentication session as `authenticationInfo`; the subject and message as `personalCommunications`; and the product ID, extension version, locale, browser type and version, OS type and version, and CPU architecture as `technicalAndInteraction`
+- All are optional. Firefox asks for your consent when you press the permission button on the page opened by "Contact support"; declining does not affect theme conversion
 
 ## Data Collection
 
@@ -50,6 +50,7 @@ Only when you press "Contact support" in the settings popup and submit the form 
 
 - The email address, optional name, inquiry category, subject, and message you entered
 - Product ID, extension version, and locale
+- Browser type and version, OS type and version, and CPU architecture (used to investigate issues and respond to inquiries; on Firefox, only if you allow it)
 
 On first use, the six-digit code delivered by email is sent to Kagayoi Support to verify you. After verification, Kagayoi Support stores the inquiry and replies so that you and support staff can access them. Nothing you view on X ( https://twitter.com ) and none of your theme settings are sent.
 
@@ -62,9 +63,9 @@ The Extension stores the following operational settings and, if you use the cont
 | `chrome.storage.sync` | Toggle enabled/disabled state (a single boolean value) | Persists your setting. Synchronized across devices through Chrome's account sync feature |
 | `localStorage` on  https://x.com  /  https://twitter.com  | Flag for whether the theme was active last time (`darkbluethemex_was_active`) | Prevents the brief flash of the black theme on page load (FOUC) by deciding colors without waiting for the asynchronous settings read |
 | `localStorage` on  https://x.com  /  https://twitter.com  | Debug logging flag (`dbtx_debug`, unset by default) | Read only when you set it yourself while troubleshooting |
-| Extension `sessionStorage` | Email address, access token, and expiration time (`kagayoi-support-session`) | Lets you send inquiries to Kagayoi Support without verifying again during the form's page session. It is not synchronized between browsers |
+| Extension `localStorage` | Email address, access token, and expiration time (`kagayoi-support-session`) | Lets you send inquiries to Kagayoi Support without verifying again until it expires, even after you close the contact page and open it later. It is not synchronized between browsers |
 
-The authentication session is cleared when the form's page session ends. The form removes an expired authentication session when it next reads it. You can clear display-related flags by clearing the relevant site's browsing data.
+The authentication session expires 30 days after you verify your email. It remains after you close the page or the browser, and the form removes an expired session when it next reads it. Removing the extension clears it earlier. You can clear display-related flags by clearing the relevant site's browsing data.
 
 ## Third-Party Sharing
 
@@ -76,5 +77,6 @@ For questions regarding this privacy policy, please open an Issue on the GitHub 
 
 ## Changelog
 
+- December 16, 2026: Corrected the storage location (`localStorage`) and retention period of the authentication session to match actual behavior
 - August 28, 2026: Documented optional contact permissions and authentication session storage
 - February 18, 2026: Initial release

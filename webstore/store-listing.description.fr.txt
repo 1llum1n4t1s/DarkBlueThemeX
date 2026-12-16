@@ -27,13 +27,13 @@ Accent : #1D9BF0
 3. Cliquez sur l’icône de l’extension et utilisez le commutateur de la fenêtre contextuelle pour activer ou désactiver la conversion (ON/OFF).
 
 ■ Fonction de contact
-Uniquement lorsque vous appuyez sur « Contacter le support » dans la fenêtre contextuelle, l’extension vous demande l’autorisation nécessaire pour se connecter à Kagayoi Support (https://support.kagayoi.com).
+Uniquement lorsque vous appuyez sur le bouton d’autorisation de la page ouverte par « Contacter le support » dans la fenêtre contextuelle, l’extension vous demande l’autorisation nécessaire pour se connecter à Kagayoi Support (https://support.kagayoi.com).
 Si vous ne l’accordez pas, le formulaire de contact ne s’ouvre pas, mais la conversion du thème continue de fonctionner normalement.
 
 ■ Confidentialité
 ・La conversion du thème s’effectue entièrement dans votre navigateur
-・Uniquement lorsque vous envoyez le formulaire de contact facultatif, l’extension transmet à Kagayoi Support l’adresse e-mail, le nom facultatif, la demande, le code de vérification et les autres informations que vous avez saisis
-・Une fois la demande vérifiée, l’adresse e-mail, le jeton d’accès et la date d’expiration ne sont conservés que pendant la session de la page du formulaire (ils ne sont pas synchronisés entre les navigateurs)
+・Uniquement lorsque vous envoyez le formulaire de contact facultatif, l’extension transmet à Kagayoi Support l’adresse e-mail, le nom facultatif, la demande, le code de vérification et les autres informations que vous avez saisis. Le nom et la version du navigateur, le nom et la version du système d’exploitation ainsi que l’architecture du processeur sont joints à la demande
+・Une fois la demande vérifiée, l’adresse e-mail, le jeton d’accès et la date d’expiration sont enregistrés dans le localStorage de l’extension (ils expirent 30 jours après la vérification et ne sont pas synchronisés entre les navigateurs)
 ・L’historique de navigation, les cookies, la position et les publications ou messages affichés sur X ne sont ni collectés ni transmis à des fins publicitaires, d’analyse ou de télémétrie
 ・L’état ON/OFF du thème est enregistré dans le stockage synchronisé du navigateur
 

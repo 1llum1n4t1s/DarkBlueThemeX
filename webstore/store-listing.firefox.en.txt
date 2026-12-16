@@ -38,7 +38,7 @@ Accent: #1D9BF0
 
 ■ Contact form
 
-The extension requests optional permission to connect to Kagayoi Support and send contact information only when you press “Contact support” in the extension popup.
+The extension requests optional permission to connect to Kagayoi Support and send contact information only when you press the permission button on the page opened by “Contact support” in the extension popup.
 
 If you decline, the contact form does not open, but theme conversion continues to work normally.
 
@@ -48,9 +48,10 @@ Only after you enter and submit the form does the extension send the following i
 • Optional name
 • Inquiry category, subject, and message
 • Product ID, extension version, and locale
+• Browser type and version, OS type and version, and CPU architecture (only if you allow it)
 • The six-digit verification code and authentication information used to verify your identity
 
-After verification, the extension stores your email address, access token, and expiration time in its sessionStorage. This information is cleared when the form's page session ends and is not synchronized between browsers.
+After verification, the extension stores your email address, access token, and expiration time in its localStorage. This information expires 30 days after verification, is cleared when the form next reads it after that or when the extension is removed, and is not synchronized between browsers.
 
 ■ Privacy
 

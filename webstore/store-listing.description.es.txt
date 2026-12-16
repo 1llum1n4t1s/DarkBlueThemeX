@@ -27,13 +27,13 @@ Acento: #1D9BF0
 3. Haga clic en el icono de la extensión y use el interruptor del menú emergente para activar o desactivar la conversión (ON/OFF).
 
 ■ Función de contacto
-Solo cuando pulse «Contactar con soporte» en el menú emergente, la extensión le pedirá el permiso necesario para conectarse a Kagayoi Support (https://support.kagayoi.com).
+Solo cuando pulse el botón de permiso en la página que abre «Contactar con soporte» en el menú emergente, la extensión le pedirá el permiso necesario para conectarse a Kagayoi Support (https://support.kagayoi.com).
 Si no lo concede, el formulario de contacto no se abrirá, pero la conversión del tema seguirá funcionando con normalidad.
 
 ■ Privacidad
 ・La conversión del tema se realiza por completo dentro del navegador
-・Solo cuando usted envía el formulario de contacto opcional, la extensión envía a Kagayoi Support la dirección de correo electrónico, el nombre opcional, la consulta, el código de verificación y otros datos que haya introducido
-・Una vez verificada la consulta, la dirección de correo electrónico, el token de acceso y la fecha de caducidad se guardan solo durante la sesión de la página del formulario (no se sincronizan entre navegadores)
+・Solo cuando usted envía el formulario de contacto opcional, la extensión envía a Kagayoi Support la dirección de correo electrónico, el nombre opcional, la consulta, el código de verificación y otros datos que haya introducido. A la consulta se adjuntan el nombre y la versión del navegador, el nombre y la versión del sistema operativo y la arquitectura de la CPU
+・Una vez verificada la consulta, la dirección de correo electrónico, el token de acceso y la fecha de caducidad se guardan en el localStorage de la extensión (caducan 30 días después de la verificación y no se sincronizan entre navegadores)
 ・No se recopilan ni se envían el historial de navegación, las cookies, la ubicación ni las publicaciones o los mensajes que se muestran en X con fines publicitarios, de análisis o de telemetría
 ・El estado ON/OFF del tema se guarda en el almacenamiento de sincronización del navegador
 

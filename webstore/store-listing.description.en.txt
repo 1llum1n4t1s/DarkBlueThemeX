@@ -27,13 +27,13 @@ Accent: #1D9BF0
 3. Click the extension icon and use the switch in the popup to turn the conversion ON or OFF.
 
 ■ Contact feature
-Only when you press "Contact support" in the popup does the extension ask for the permission needed to connect to Kagayoi Support (https://support.kagayoi.com).
+Only when you press the permission button on the page opened by "Contact support" in the popup does the extension ask for the permission needed to connect to Kagayoi Support (https://support.kagayoi.com).
 If you do not grant it, the contact form does not open, but theme conversion keeps working as usual.
 
 ■ Privacy
 ・Theme conversion is performed entirely inside your browser.
-・Only when you submit the optional contact form does the extension send the email address, the optional name, the inquiry, the verification code and similar information you entered to Kagayoi Support.
-・After the inquiry is verified, your email address, access token and expiration time are stored only for the page session of the form (they are not synchronized between browsers).
+・Only when you submit the optional contact form does the extension send the email address, the optional name, the inquiry, the verification code and similar information you entered to Kagayoi Support. The browser name and version, OS name and version, and CPU architecture are attached to the inquiry.
+・After the inquiry is verified, your email address, access token and expiration time are stored in the extension's localStorage (they expire 30 days after verification and are not synchronized between browsers).
 ・The extension does not collect or transmit your browsing history, cookies, location, or the posts and messages displayed on X for advertising, analytics or telemetry purposes.
 ・The ON/OFF state of the theme is stored in the browser's sync storage.
 

@@ -27,13 +27,13 @@ Akzent: #1D9BF0
 3. Klicken Sie auf das Erweiterungssymbol und schalten Sie die Umwandlung mit dem Schalter im Popup ein oder aus (ON/OFF).
 
 ■ Kontaktfunktion
-Nur wenn Sie im Popup auf „Support kontaktieren“ klicken, bittet die Erweiterung um die Berechtigung, die für die Verbindung mit Kagayoi Support (https://support.kagayoi.com) erforderlich ist.
+Nur wenn Sie auf der Seite, die sich über „Support kontaktieren“ im Popup öffnet, die Schaltfläche zur Berechtigung drücken, bittet die Erweiterung um die Berechtigung, die für die Verbindung mit Kagayoi Support (https://support.kagayoi.com) erforderlich ist.
 Wenn Sie sie nicht erteilen, wird das Kontaktformular nicht geöffnet, die Designumwandlung funktioniert aber weiterhin wie gewohnt.
 
 ■ Datenschutz
 ・Die Designumwandlung erfolgt vollständig in Ihrem Browser
-・Nur wenn Sie das optionale Kontaktformular absenden, sendet die Erweiterung die von Ihnen eingegebene E-Mail-Adresse, den optionalen Namen, die Anfrage, den Bestätigungscode und ähnliche Angaben an Kagayoi Support
-・Nach der Bestätigung der Anfrage werden E-Mail-Adresse, Zugriffstoken und Ablaufzeit nur für die Dauer der Seitensitzung des Formulars gespeichert (sie werden nicht zwischen Browsern synchronisiert)
+・Nur wenn Sie das optionale Kontaktformular absenden, sendet die Erweiterung die von Ihnen eingegebene E-Mail-Adresse, den optionalen Namen, die Anfrage, den Bestätigungscode und ähnliche Angaben an Kagayoi Support. Der Anfrage werden Name und Version des Browsers, Name und Version des Betriebssystems sowie die CPU-Architektur beigefügt
+・Nach der Bestätigung der Anfrage werden E-Mail-Adresse, Zugriffstoken und Ablaufzeit im localStorage der Erweiterung gespeichert (sie laufen 30 Tage nach der Bestätigung ab und werden nicht zwischen Browsern synchronisiert)
 ・Browserverlauf, Cookies, Standort sowie auf X angezeigte Beiträge und Nachrichten werden weder für Werbe-, Analyse- noch Telemetriezwecke erfasst oder übertragen
 ・Der ON/OFF-Zustand des Designs wird im Synchronisierungsspeicher des Browsers gespeichert
 
