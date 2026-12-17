@@ -9,8 +9,6 @@ publish.yml は最終 XPI を既存の配布物検証へ通し、SHA-256・GUID�
 
 ## 掲載情報の更新
 
-公開依頼時のみ、リポジトリルートで先に同じコマンドへ `--dry-run` を付けて入力を確認してから実行する。
+AMO の掲載情報の更新は公開依頼時のみ、Edictora の `amo` で行う（手順は vava Skill の Firefox AMO 節）。対象と正本は `%APPDATA%\Edictora\config.json` の `amoAddons` にある `darkblue-theme-x` の設定で、公開前に `edictora_amo_diff`（`edictora amo diff --item 'darkblue-theme-x'`）で差分を確認する。`push` は下書きがなく即公開されうる。
 
-```powershell
-bun "$HOME/.agents/skills/vava/scripts/update-amo-listing.mjs" --slug 'darkblue-theme-x' --listing 'ja=webstore/store-listing.firefox.ja.txt' --listing 'en-US=webstore/store-listing.firefox.en.txt' --privacy 'ja=docs/privacy-policy.md' --privacy 'en-US=docs/privacy-policy-en.md'
-```
+掲載文の正本は `webstore/store-listing.firefox.{ja,en}.txt`。`■` 見出しと末尾の `=== END ===` は抽出範囲の目印なので形を変えない。スクリーンショットはこの設定の対象外で、AMO Developer Hub から手動でアップロードする。
