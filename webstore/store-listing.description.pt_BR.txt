@@ -34,6 +34,7 @@ Se você não a conceder, o formulário de contato não será aberto, mas a conv
 ・A conversão do tema é feita inteiramente dentro do navegador
 ・Somente quando você envia o formulário de contato opcional, a extensão envia ao Kagayoi Support o endereço de e-mail, o nome opcional, a mensagem, o código de verificação e outras informações que você digitou. O nome e a versão do navegador, o nome e a versão do sistema operacional e a arquitetura da CPU são anexados à mensagem
 ・Após a verificação da mensagem, o endereço de e-mail, o token de acesso e o prazo de validade são guardados no localStorage da extensão (expiram 30 dias após a verificação e não são sincronizados entre navegadores)
+・Enquanto você preenche o formulário de contato, um rascunho (nome, endereço de e-mail, assunto, mensagem etc.) é guardado temporariamente na extensão e não é enviado até que você realize uma ação de envio (ele é apagado, por exemplo, após o envio bem-sucedido e ao fechar o navegador)
 ・Não coletamos nem enviamos histórico de navegação, cookies, localização, nem as publicações e mensagens exibidas no X para fins de publicidade, análise ou telemetria
 ・O estado ON/OFF do tema é salvo no armazenamento de sincronização do navegador
 
