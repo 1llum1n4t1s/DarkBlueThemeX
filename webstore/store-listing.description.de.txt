@@ -34,6 +34,7 @@ Wenn Sie sie nicht erteilen, wird das Kontaktformular nicht geöffnet, die Desig
 ・Die Designumwandlung erfolgt vollständig in Ihrem Browser
 ・Nur wenn Sie das optionale Kontaktformular absenden, sendet die Erweiterung die von Ihnen eingegebene E-Mail-Adresse, den optionalen Namen, die Anfrage, den Bestätigungscode und ähnliche Angaben an Kagayoi Support. Der Anfrage werden Name und Version des Browsers, Name und Version des Betriebssystems sowie die CPU-Architektur beigefügt
 ・Nach der Bestätigung der Anfrage werden E-Mail-Adresse, Zugriffstoken und Ablaufzeit im localStorage der Erweiterung gespeichert (sie laufen 30 Tage nach der Bestätigung ab und werden nicht zwischen Browsern synchronisiert)
+・Während Sie das Kontaktformular ausfüllen, wird ein Entwurf (Name, E-Mail-Adresse, Betreff, Nachricht usw.) vorübergehend in der Erweiterung gespeichert und erst gesendet, wenn Sie eine Sendeaktion ausführen (er wird u. a. nach erfolgreichem Absenden und beim Schließen des Browsers gelöscht)
 ・Browserverlauf, Cookies, Standort sowie auf X angezeigte Beiträge und Nachrichten werden weder für Werbe-, Analyse- noch Telemetriezwecke erfasst oder übertragen
 ・Der ON/OFF-Zustand des Designs wird im Synchronisierungsspeicher des Browsers gespeichert
 

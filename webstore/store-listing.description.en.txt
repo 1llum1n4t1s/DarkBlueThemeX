@@ -34,6 +34,7 @@ If you do not grant it, the contact form does not open, but theme conversion kee
 ・Theme conversion is performed entirely inside your browser.
 ・Only when you submit the optional contact form does the extension send the email address, the optional name, the inquiry, the verification code and similar information you entered to Kagayoi Support. The browser name and version, OS name and version, and CPU architecture are attached to the inquiry.
 ・After the inquiry is verified, your email address, access token and expiration time are stored in the extension's localStorage (they expire 30 days after verification and are not synchronized between browsers).
+・While you fill in the contact form, a draft (name, email address, subject, message and so on) is kept temporarily inside the extension and is not sent until you perform a send action (it is removed on successful submission, when the browser closes, and so on).
 ・The extension does not collect or transmit your browsing history, cookies, location, or the posts and messages displayed on X for advertising, analytics or telemetry purposes.
 ・The ON/OFF state of the theme is stored in the browser's sync storage.
 

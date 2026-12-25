@@ -23,7 +23,7 @@ MAIN worldとisolated worldの連携には、共有DOM上の`data-dbtx-intercept
 
 ## 問い合わせ
 
-問い合わせボタンを押すと、`popup.js`が`src/support/contact.html`を通常のタブで開く。`contact.js`は`permissions.contains()`で`support.kagayoi.com`の任意ホスト権限を確かめ、Firefoxでは任意のデータ収集権限も同時に確かめる。不足していれば許可ボタンを表示し、押されたときだけ`permissions.request()`で要求して、許可後にフォームを表示する。popupは外側を押すと閉じて入力が消え、Firefoxでは許可画面の操作でも閉じて続きの処理が失われるため、権限要求もフォームもpopup内に置かない。共通フッターは`hide-contact`で内蔵の問い合わせ導線を隠し、製品側のボタンを入口とする。フォームはメール確認コードの要求・検証後に問い合わせを送信する。`contact.js`が`kagayoi-contact-form`へ製品ID、製品名、manifest由来のバージョンを渡し、送信ペイロードにはバージョンや言語も含む。ブラウザ・OS・CPUアーキテクチャの環境情報も、フォームに内容を表示したうえで添付する（Firefoxでは`technicalAndInteraction`の許可がある場合だけ）。`storage="local"`を指定し、認証セッションは拡張オリジンの`localStorage`へ保存する（有効期限はAPIが返す30日）。開いたまま許可を取り消された場合は、フォームを隠して許可ボタンへ戻す。`firefox-data-consent`も指定し、Firefoxでは送信の直前にもデータ収集の同意を確かめる。問い合わせ状態はテーマの有効状態と分離する。
+問い合わせボタンを押すと、`popup.js`が`src/support/contact.html`を通常のタブで開く。`contact.js`は`permissions.contains()`で`support.kagayoi.com`の任意ホスト権限を確かめ、Firefoxでは任意のデータ収集権限も同時に確かめる。不足していれば許可ボタンを表示し、押されたときだけ`permissions.request()`で要求して、許可後にフォームを表示する。popupは外側を押すと閉じ、Firefoxでは許可画面の操作でも閉じて続きの処理が失われるため、権限要求もフォームもpopup内に置かない。共通フッターは`hide-contact`で内蔵の問い合わせ導線を隠し、製品側のボタンを入口とする。フォームはメール確認コードの要求・検証後に問い合わせを送信する。`contact.js`が`kagayoi-contact-form`へ製品ID、製品名、manifest由来のバージョンを渡し、送信ペイロードにはバージョンや言語も含む。ブラウザ・OS・CPUアーキテクチャの環境情報も、フォームに内容を表示したうえで添付する（Firefoxでは`technicalAndInteraction`の許可がある場合だけ）。`storage="local"`を指定し、認証セッションは拡張オリジンの`localStorage`へ保存する（有効期限はAPIが返す30日）。開いたまま許可を取り消された場合は、フォームを隠して許可ボタンへ戻す。`firefox-data-consent`も指定し、Firefoxでは送信の直前にもデータ収集の同意を確かめる。入力中の下書きは共通問い合わせコンポーネントが`chrome.storage.session`へ保存し（確認コードとアクセストークンは含めない）、送信の成功、入力の全消去、別アカウントの認証済みの検出、ブラウザーの終了、拡張の再読み込み・更新で消える。問い合わせ状態はテーマの有効状態と分離する。
 
 # 状態の所有権
 
@@ -37,4 +37,5 @@ MAIN worldとisolated worldの連携には、共有DOM上の`data-dbtx-intercept
 | `data-dbtx-page` | content script | SPA上のページ種別をCSSへ通知 |
 | `chrome.storage.local`の`uiLanguage`／`uiMessages`／`uiMessagesVersion` | `ui-localizer.js`（popupが選択時に書き込み） | 選択した表示言語・その辞書・辞書を作った拡張の版。未設定ならブラウザ言語に追従し、版が変わると辞書を作り直す |
 | 拡張オリジンの`localStorage.kagayoi-support-session`（Supportセッション） | 共通問い合わせコンポーネント | 認証済み問い合わせ送信の継続。期限切れは次の読み込み時に削除する |
+| `chrome.storage.session.kagayoi-support-draft:<製品ID>` | 共通問い合わせコンポーネント | 未送信の問い合わせの下書き。端末間で同期しない |
 

@@ -49,6 +49,8 @@ Only after you enter and submit the form does the extension send the following i
 
 After verification, the extension stores your email address, access token, and expiration time in its localStorage. This information expires 30 days after verification, is cleared when the form next reads it after that or when the extension is removed, and is not synchronized between browsers.
 
+While you fill in the contact form, a draft (name, email address, subject, message and so on) is kept temporarily inside the extension and is not sent until you perform a send action. It is removed on successful submission, when the browser closes, and so on.
+
 ■ Privacy
 Theme conversion is performed entirely inside your browser. The extension does not automatically collect or transmit your browsing history, cookies, location, analytics data, posts or messages displayed on X, or X theme settings.
 

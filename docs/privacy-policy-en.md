@@ -1,6 +1,6 @@
 # Privacy Policy - DarkBlueThemeX
 
-Last Updated: December 16, 2026
+Last Updated: December 25, 2026
 
 ## Overview
 
@@ -10,8 +10,10 @@ Last Updated: December 16, 2026
 
 ### storage
 - Used to save the toggle (enabled/disabled) state
-- The only data stored under this permission is a single boolean value (true/false)
-- Uses Chrome's sync storage so the setting is synchronized across devices signed into the same account
+- The only data kept in sync storage is a single boolean value (true/false)
+- If you choose a display language, that language and its dictionary are saved in `chrome.storage.local`
+- A draft of the contact form being filled in is kept temporarily in `chrome.storage.session` (see "Data Storage")
+- The toggle state uses Chrome's sync storage so it is synchronized across devices signed into the same account
 - The extension also keeps display-related flags in `localStorage` and the contact authentication session in the extension's own `localStorage` (see "Data Storage")
 
 ### activeTab
@@ -56,7 +58,7 @@ On first use, the six-digit code delivered by email is sent to Kagayoi Support t
 
 ## Data Storage
 
-The Extension stores the following operational settings and, if you use the contact form, an authentication session.
+The Extension stores the following operational settings and, if you use the contact form, a draft and an authentication session.
 
 | Location | Data | Purpose |
 |---|---|---|
@@ -64,8 +66,12 @@ The Extension stores the following operational settings and, if you use the cont
 | `localStorage` on  https://x.com  /  https://twitter.com  | Flag for whether the theme was active last time (`darkbluethemex_was_active`) | Prevents the brief flash of the black theme on page load (FOUC) by deciding colors without waiting for the asynchronous settings read |
 | `localStorage` on  https://x.com  /  https://twitter.com  | Debug logging flag (`dbtx_debug`, unset by default) | Read only when you set it yourself while troubleshooting |
 | Extension `localStorage` | Email address, access token, and expiration time (`kagayoi-support-session`) | Lets you send inquiries to Kagayoi Support without verifying again until it expires, even after you close the contact page and open it later. It is not synchronized between browsers |
+| `chrome.storage.local` | Selected display language and its dictionary | Switches the language of the UI. Not synchronized |
+| `chrome.storage.session` | Contact form draft (name, email address, category, subject, message, the email address being verified or already verified, the time the verification code was requested, and an identifier that prevents duplicate submission) | Lets you resume after closing the contact page. Not synchronized |
 
 The authentication session expires 30 days after you verify your email. It remains after you close the page or the browser, and the form removes an expired session when it next reads it. Removing the extension clears it earlier. You can clear display-related flags by clearing the relevant site's browsing data.
+
+The contact form draft does not include the verification code or access token and is not sent anywhere until you perform a send action. It is removed when the inquiry is sent successfully, when you clear all input, when a verified session of another account is detected, when the browser closes, or when the extension is reloaded or updated.
 
 ## Third-Party Sharing
 
@@ -77,6 +83,7 @@ For questions regarding this privacy policy, please open an Issue on the GitHub 
 
 ## Changelog
 
+- December 25, 2026: Documented the temporary contact form draft and the saved display language
 - December 16, 2026: Corrected the storage location (`localStorage`) and retention period of the authentication session to match actual behavior
 - August 28, 2026: Documented optional contact permissions and authentication session storage
 - February 18, 2026: Initial release
